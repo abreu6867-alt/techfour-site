@@ -204,7 +204,7 @@
 <script>
   async function carregarFeedbacksAprovados() {
     try {
-      const response = await fetch("http://127.0.0.1:3000/api/feedbacks/aprovados");
+      const response = await fetch("forja-backend-khd3.onrender.com");
       const feedbacks = await response.json();
 
       const container = document.getElementById("feedbackContainer");
