@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout | Forja Run</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="header">
+  <div class="logo">FORJA RUN</div>
+
+  <nav class="nav">
+    <a href="index.html">Início</a>
+    <a href="catalogo.html">Produtos</a>
+    <a href="historia.html">A Marca</a>
+    <a href="#footer-contato">Contato</a>
+    <a href="termos.html">Termos</a>
+  </nav>
+
+  <div class="header-actions">
+    <button class="cart-btn" onclick="toggleCart()" aria-label="Abrir carrinho">
+      🛒
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+
+    <button class="menu-toggle">☰</button>
+  </div>
+</header>
+
+<section class="checkout-page">
+  <div class="container">
+    <div class="checkout-top">
+      <span class="checkout-tag">CHECKOUT</span>
+      <h1>FINALIZAR COMPRA</h1>
+      <p>Preencha os dados, confira seu pedido e finalize com segurança pelo Mercado Pago.</p>
+    </div>
+
+    <div class="checkout-layout">
+      <div class="checkout-form-area">
+        <form id="checkoutForm" class="checkout-form">
+
+          <div class="checkout-block">
+            <h2>Dados pessoais</h2>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="nome">Nome completo</label>
+                <input type="text" id="nome" placeholder="Seu nome completo" required>
+              </div>
+
+              <div class="form-group">
+                <label for="email">E-mail</label>
+                <input type="email" id="email" placeholder="seuemail@email.com" required>
+              </div>
+
+              <div class="form-group">
+                <label for="cpf">CPF</label>
+                <input type="text" id="cpf" placeholder="000.000.000-00" required>
+              </div>
+
+              <div class="form-group">
+                <label for="telefone">Telefone</label>
+                <input type="text" id="telefone" placeholder="(61) 99999-9999" required>
+              </div>
+            </div>
+          </div>
+
+          <div class="checkout-block">
+            <h2>Entrega</h2>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="cep">CEP</label>
+                <div class="input-action-row">
+                  <input type="text" id="cep" placeholder="00000-000" required>
+                  <button type="button" class="secondary-action-btn" onclick="simulateShipping()">Calcular</button>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="endereco">Endereço</label>
+                <input type="text" id="endereco" placeholder="Rua, avenida..." required>
+              </div>
+
+              <div class="form-group">
+                <label for="numero">Número</label>
+                <input type="text" id="numero" placeholder="123" required>
+              </div>
+
+              <div class="form-group">
+                <label for="bairro">Bairro</label>
+                <input type="text" id="bairro" placeholder="Seu bairro" required>
+              </div>
+
+              <div class="form-group">
+                <label for="cidade">Cidade</label>
+                <input type="text" id="cidade" placeholder="Sua cidade" required>
+              </div>
+
+              <div class="form-group">
+                <label for="estado">Estado</label>
+                <input type="text" id="estado" placeholder="UF" required>
+              </div>
+
+              <div class="form-group full-width">
+                <label for="complemento">Complemento</label>
+                <input type="text" id="complemento" placeholder="Apartamento, bloco, referência..." required>
+              </div>
+            </div>
+
+            <div class="shipping-box" id="shippingBox">
+              <p>Digite o CEP para simular o frete.</p>
+            </div>
+          </div>
+
+          <div class="checkout-block">
+            <h2>Cupom</h2>
+
+            <div class="input-action-row">
+              <input type="text" id="couponInput" placeholder="Digite seu cupom">
+              <button type="button" class="secondary-action-btn" onclick="applyCoupon()">Aplicar</button>
+            </div>
+
+            <small id="couponMessage" class="helper-message">Cupom apenas visual no front-end por enquanto.</small>
+          </div>
+
+          <div class="checkout-block">
+            <h2>Pagamento seguro</h2>
+            <p>
+              Após finalizar o pedido, você será redirecionado para o ambiente seguro do Mercado Pago
+              para concluir o pagamento por Pix, cartão ou outros métodos disponíveis.
+            </p>
+          </div>
+
+        </form>
+      </div>
+
+      <aside class="checkout-summary">
+        <div class="summary-card">
+          <h2>Resumo do pedido</h2>
+
+          <div id="checkoutItems" class="checkout-items"></div>
+
+          <div class="summary-lines">
+            <div class="summary-line">
+              <span>Subtotal</span>
+              <strong id="checkoutSubtotal">R$ 0,00</strong>
+            </div>
+
+            <div class="summary-line">
+              <span>Frete</span>
+              <strong id="checkoutShipping">R$ 0,00</strong>
+            </div>
+
+            <div class="summary-line">
+              <span>Desconto</span>
+              <strong id="checkoutDiscount">R$ 0,00</strong>
+            </div>
+
+            <div class="summary-line total">
+              <span>Total</span>
+              <strong id="checkoutTotal">R$ 0,00</strong>
+            </div>
+          </div>
+
+          <button type="button" class="btn dark-btn checkout-submit-btn" onclick="comprar()">
+            FINALIZAR PEDIDO
+          </button>
+
+          <p class="secure-checkout-note">Pagamento 100% seguro via Mercado Pago 🔒</p>
+
+          <a href="catalogo.html" class="checkout-back-link">Continuar comprando</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<footer class="footer" id="footer-contato">
+  <div class="container">
+    <h3>FORJA RUN</h3>
+    <p>Vista sua melhor versão.</p>
+
+    <div class="links">
+      <a href="index.html">Início</a>
+      <a href="catalogo.html">Produtos</a>
+      <a href="historia.html">A Marca</a>
+      <a href="termos.html">Termos</a>
+    </div>
+
+    <div class="footer-contact">
+      <a href="mailto:contato@forjarun.com.br">contato@forjarun.com.br</a>
+      <a href="https://instagram.com/aforja.oficial_" target="_blank">@aforja.oficial_</a>
+    </div>
+
+    <p class="copy">© 2026 Forja Run</p>
+  </div>
+</footer>
+
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+
+<aside class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3>Carrinho</h3>
+    <button class="cart-close" onclick="closeCart()">✕</button>
+  </div>
+
+  <div class="cart-progress">
+    <p>Seu carrinho</p>
+    <small id="cartProgressText">Adicione produtos ao carrinho.</small>
+  </div>
+
+  <div class="cart-body" id="cartBody"></div>
+
+  <div class="cart-footer" id="cartFooter">
+    <div class="cart-total-line">
+      <span>Subtotal</span>
+      <strong id="cartSubtotal">R$ 0,00</strong>
+    </div>
+
+    <a href="checkout.html" class="cart-finish-btn">FINALIZAR A COMPRA</a>
+    <button class="cart-continue-btn" onclick="closeCart()">CONTINUAR COMPRANDO</button>
+  </div>
+</aside>
+
+<script src="script.js"></script>
+</body>
+</html>

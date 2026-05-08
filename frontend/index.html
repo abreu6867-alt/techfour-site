@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forja Run</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+
+<header class="header">
+  <div class="logo">FORJA RUN</div>
+
+  <nav class="nav">
+    <a href="index.html">Início</a>
+    <a href="catalogo.html">Produtos</a>
+    <a href="historia.html">A Marca</a>
+    <a href="#footer-contato">Contato</a>
+    <a href="termos.html">Termos</a>
+  </nav>
+
+  <div class="header-actions">
+    <button class="cart-btn" onclick="toggleCart()" aria-label="Abrir carrinho">
+  🛒
+  <span class="cart-count" id="cartCount">0</span>
+</button>
+    <button class="menu-toggle">☰</button>
+  </div>
+</header>
+
+
+<section class="hero">
+  <div class="hero-content">
+    <span class="tag">PARA QUEM NUNCA PARA</span>
+    <h1>VISTA SUA<br><span>MELHOR VERSÃO</span></h1>
+    <p>Roupas desenvolvidas para quem busca evolução todos os dias.</p>
+
+    <div class="hero-buttons">
+      <a href="catalogo.html" class="btn primary">COMPRAR AGORA</a>
+      <a href="catalogo.html" class="btn outline">VER PRODUTOS</a>
+    </div>
+  </div>
+</section>
+
+
+ <section class="products">
+  <div class="container">
+    <h2>DESTAQUES DA FORJA</h2>
+
+    <div class="product-grid">
+
+      <div class="card">
+        <img src="camiseta.jpg" alt="Camiseta Forja Run">
+        <h3>Camiseta Performance Forja Run</h3>
+        <p class="price">R$ 89,90</p>
+        <a href="produto.html?produto=camiseta-forja" class="btn small">Ver produto</a>
+      </div>
+
+      <div class="card">
+        <img src="bone.jpg" alt="Boné Forja Run">
+        <h3>Boné Performance Forja Run</h3>
+        <p class="price">R$ 119,90</p>
+        <a href="produto.html?produto=bone-forja" class="btn small">Ver produto</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<section class="brand">
+  <div class="container brand-content">
+    <div class="brand-text">
+      <span>A MARCA</span>
+      <h2>NASCIDA NO MOVIMENTO<br><span>FEITA PARA RESISTIR</span></h2>
+      <p>A Forja Run é mais do que roupas. É disciplina, constância e evolução.</p>
+      <a href="historia.html" class="btn outline light">CONHECER HISTÓRIA</a>
+    </div>
+
+    <div class="brand-icons">
+      <div>FOCO</div>
+      <div>DISCIPLINA</div>
+      <div>EVOLUÇÃO</div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials">
+  <div class="container">
+    <div class="feedback-header">
+      <div>
+        <h2>FEEDBACKS REAIS</h2>
+        <p class="feedback-subtitle">Avaliações em destaque da comunidade Forja Run.</p>
+      </div>
+
+      <button class="btn dark-btn feedback-open-btn" onclick="toggleFeedbackForm()">
+        ENVIAR AVALIAÇÃO
+      </button>
+    </div>
+
+    <div class="feedback-grid" id="feedbackContainer"></div>
+
+    <div class="feedback-form-box" id="feedbackFormBox">
+  <h3>Enviar avaliação</h3>
+  <p class="feedback-form-text">Sua avaliação será enviada para análise antes de aparecer no site.</p>
+
+  <form class="feedback-form" onsubmit="enviarAvaliacaoReal(event)">
+    <div class="form-group">
+      <label for="feedbackEmail">E-mail</label>
+      <input type="email" id="feedbackEmail" placeholder="seuemail@email.com" required>
+    </div>
+
+    <div class="form-group">
+      <label for="feedbackRating">Nota</label>
+      <select id="feedbackRating" required>
+        <option value="">Selecione</option>
+        <option value="5">5 estrelas</option>
+        <option value="4">4 estrelas</option>
+        <option value="3">3 estrelas</option>
+        <option value="2">2 estrelas</option>
+        <option value="1">1 estrela</option>
+      </select>
+    </div>
+
+    <div class="form-group full-width">
+      <label for="feedbackComment">Comentário</label>
+      <textarea id="feedbackComment" rows="5" placeholder="Escreva sua avaliação aqui..." required></textarea>
+    </div>
+
+    <div class="feedback-form-actions">
+      <button type="submit" class="btn dark-btn">ENVIAR PARA ANÁLISE</button>
+    </div>
+
+    <p class="feedback-message" id="feedbackMessage"></p>
+  </form>
+</div>
+</section>
+
+
+<section class="cta">
+  <h2>PRONTO PARA O PRÓXIMO NÍVEL?</h2>
+  <a href="catalogo.html" class="btn primary">COMPRAR AGORA</a>
+</section>
+
+
+<footer class="footer" id="footer-contato">
+  <div class="container">
+    <h3>FORJA RUN</h3>
+    <p>Vista sua melhor versão.</p>
+
+    <div class="links">
+      <a href="index.html">Início</a>
+      <a href="catalogo.html">Produtos</a>
+      <a href="historia.html">A Marca</a>
+      <a href="termos.html">Cookies</a>
+    </div>
+
+    <div class="footer-contact">
+      <a href="mailto:contato@forjarun.com.br">contato@forjarun.com.br</a>
+     <a href="https://instagram.com/aforja.oficial_" target="_blank">@aforja.oficial_</a>
+    </div>
+
+    <p class="copy">© 2026 Forja Run</p>
+  </div>
+</footer>
+
+
+<div class="cookies">
+  <p>Utilizamos cookies para melhorar sua experiência.</p>
+  <button onclick="acceptCookies()">Aceitar</button>
+</div>
+
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+
+<aside class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3>Carrinho</h3>
+    <button class="cart-close" onclick="closeCart()">✕</button>
+  </div>
+
+  <div class="cart-progress">
+    <p>Seu carrinho</p>
+    <small id="cartProgressText">Adicione produtos ao carrinho.</small>
+  </div>
+
+  <div class="cart-body" id="cartBody">
+  </div>
+
+  <div class="cart-footer" id="cartFooter">
+    <div class="cart-total-line">
+      <span>Subtotal</span>
+      <strong id="cartSubtotal">R$ 0,00</strong>
+    </div>
+
+   <a href="checkout.html" class="cart-finish-btn">FINALIZAR COMPRA</a>
+    <button class="cart-continue-btn" onclick="closeCart()">CONTINUAR COMPRANDO</button>
+  </div>
+</aside>
+
+<script src="script.js"></script>
+
+<script>
+  async function carregarFeedbacksAprovados() {
+    try {
+      const response = await fetch("http://127.0.0.1:3000/api/feedbacks/aprovados");
+      const feedbacks = await response.json();
+
+      const container = document.getElementById("feedbackContainer");
+      if (!container) return;
+
+      container.innerHTML = "";
+
+      if (feedbacks.length === 0) {
+        container.innerHTML = `<p style="color:#aaa; text-align:center;">Nenhuma avaliação ainda.</p>`;
+        return;
+      }
+
+      feedbacks.forEach((feedback) => {
+        const estrelas = "⭐".repeat(Number(feedback.rating));
+        const nome = feedback.nome || "Cliente";
+
+        const card = document.createElement("div");
+        card.className = "feedback-card";
+        card.innerHTML = `
+          <h3>${nome}</h3>
+          <p class="feedback-stars">${estrelas}</p>
+          <p class="feedback-comment">"${feedback.comment}"</p>
+        `;
+        container.appendChild(card);
+      });
+
+    } catch (err) {
+      console.error("Erro ao carregar avaliações:", err);
+    }
+  }
+
+  carregarFeedbacksAprovados();
+</script>
+
+</body>
+</html>

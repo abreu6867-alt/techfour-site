@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forja Run — Admin</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #0a0a0a;
+      --surface:  #141414;
+      --border:   #2a2a2a;
+      --accent:   #ffffff;
+      --text:     #f5f5f5;
+      --muted:    #777;
+      --danger:   #ff4444;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* Grade de fundo sutil */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 48px 48px;
+      opacity: 0.4;
+      pointer-events: none;
+    }
+
+    /* Brilho central */
+    body::after {
+      content: '';
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(255,255,255,0.04) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      width: min(420px, 90vw);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 48px 40px;
+      box-shadow: 0 40px 80px rgba(0,0,0,0.6);
+      animation: fadeUp 0.5s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Logo / marca */
+    .brand {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .brand-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 52px;
+      letter-spacing: 3px;
+      color: var(--text);
+      line-height: 1;
+    }
+
+    .brand-logo span {
+      color: var(--accent);
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    /* Divisor */
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin-bottom: 32px;
+    }
+
+    /* Formulário */
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    label {
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    input {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+      width: 100%;
+    }
+
+    input:focus {
+      border-color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(255,255,255,0.08);
+    }
+
+    input::placeholder { color: var(--muted); }
+
+    /* Erro */
+    .erro {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,68,68,0.08);
+      border: 1px solid rgba(255,68,68,0.25);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13px;
+      color: var(--danger);
+      margin-bottom: 18px;
+      animation: shake 0.35s ease;
+    }
+
+    .erro.visivel { display: flex; }
+
+    @keyframes shake {
+      0%,100% { transform: translateX(0); }
+      20%      { transform: translateX(-6px); }
+      40%      { transform: translateX(6px); }
+      60%      { transform: translateX(-4px); }
+      80%      { transform: translateX(4px); }
+    }
+
+    /* Botão */
+    .btn-login {
+      width: 100%;
+      padding: 15px;
+      background: var(--accent);
+      color: #111;
+      border: none;
+      border-radius: 12px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.1s;
+      margin-top: 8px;
+    }
+
+    .btn-login:hover  { opacity: 0.88; }
+    .btn-login:active { transform: scale(0.98); }
+
+    /* Rodapé */
+    .footer {
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 28px;
+      letter-spacing: 1px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <div class="brand">
+      <div class="brand-logo">FORJA<span>RUN</span></div>
+      <div class="brand-sub">Painel Administrativo</div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="field">
+      <label for="usuario">Usuário</label>
+      <input
+        type="text"
+        id="usuario"
+        placeholder="Digite seu usuário"
+        autocomplete="username"
+        autofocus
+      >
+    </div>
+
+    <div class="field">
+      <label for="senha">Senha</label>
+      <input
+        type="password"
+        id="senha"
+        placeholder="••••••••"
+        autocomplete="current-password"
+      >
+    </div>
+
+    <div class="erro" id="erroLogin">
+      ⚠ Usuário ou senha incorretos.
+    </div>
+
+    <button class="btn-login" onclick="fazerLogin()">Entrar</button>
+
+    <div class="footer">Acesso restrito · Forja Run © 2026</div>
+  </div>
+
+  <script>
+    /* Credenciais (versão front-end simples — migrar para backend depois) */
+    const CREDENCIAIS = {
+      usuario: "admin",
+      senha:   "forja123"
+    };
+
+    /* Se já estiver logado, vai direto pro dashboard */
+    if (sessionStorage.getItem("forja_auth") === "1") {
+      window.location.href = "dashboard.html";
+    }
+
+    function fazerLogin() {
+      const usuario = document.getElementById("usuario").value.trim();
+      const senha   = document.getElementById("senha").value;
+      const erro    = document.getElementById("erroLogin");
+
+      if (usuario === CREDENCIAIS.usuario && senha === CREDENCIAIS.senha) {
+        sessionStorage.setItem("forja_auth", "1");
+        window.location.href = "dashboard.html";
+      } else {
+        erro.classList.add("visivel");
+        /* Remove e re-adiciona a classe para repetir a animação de shake */
+        erro.style.animation = "none";
+        erro.offsetHeight;
+        erro.style.animation = "";
+        document.getElementById("senha").value = "";
+        document.getElementById("senha").focus();
+      }
+    }
+
+    /* Permite logar com Enter */
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") fazerLogin();
+    });
+
+    /* Esconde erro ao começar a digitar novamente */
+    document.getElementById("usuario").addEventListener("input", () => {
+      document.getElementById("erroLogin").classList.remove("visivel");
+    });
+    document.getElementById("senha").addEventListener("input", () => {
+      document.getElementById("erroLogin").classList.remove("visivel");
+    });
+  </script>
+
+</body>
+</html>

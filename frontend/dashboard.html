@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Forja Run</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: white;
+      padding: 30px;
+      margin: 0;
+    }
+
+    /* ── Header com logout ── */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 30px;
+    }
+
+    .top-bar h1 {
+      font-size: 28px;
+      margin: 0;
+    }
+
+    .btn-logout {
+      background: transparent;
+      color: #e74c3c;
+      border: 1px solid #e74c3c;
+      padding: 8px 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .btn-logout:hover {
+      background: #e74c3c;
+      color: white;
+    }
+
+    /* ── Filtros ── */
+    .filtros {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+
+    .filtros input,
+    .filtros select {
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #444;
+      background: #1a1a1a;
+      color: white;
+      font-size: 14px;
+    }
+
+    .filtros input { flex: 1; }
+
+    /* ── Cards de resumo ── */
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+
+    .summary-card {
+      background: #1a1a1a;
+      border: 1px solid #333;
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .summary-card p {
+      color: #aaa;
+      font-size: 13px;
+      margin: 0 0 8px;
+    }
+
+    .summary-card strong { font-size: 24px; }
+
+    /* ── Tabela ── */
+    .table-wrapper {
+      overflow-x: auto;
+      border-radius: 12px;
+    }
+
+    table {
+      width: 100%;
+      min-width: 1100px;
+      border-collapse: collapse;
+      background: #1a1a1a;
+    }
+
+    th, td {
+      padding: 14px;
+      border-bottom: 1px solid #333;
+      text-align: left;
+      font-size: 14px;
+      vertical-align: top;
+    }
+
+    th { background: #000; }
+    tr:hover { background: #222; }
+
+    /* ── Badges de status ── */
+    .status {
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: bold;
+      display: inline-block;
+    }
+
+    .pendente  { background: #ffcc33; color: #111; }
+    .pago      { background: #27ae60; color: #fff; }
+    .separando { background: #f39c12; color: #111; }
+    .enviado   { background: #3498db; color: #fff; }
+    .entregue  { background: #8e44ad; color: #fff; }
+    .cancelado { background: #e74c3c; color: #fff; }
+
+    /* ── Controles ── */
+    select {
+      background: #111;
+      color: white;
+      border: 1px solid #444;
+      padding: 8px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+    }
+
+    button {
+      background: white;
+      color: #111;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover { opacity: 0.85; }
+
+    .details-btn {
+      background: #2b2b2b;
+      color: #fff;
+      border: 1px solid #444;
+      margin-bottom: 8px;
+    }
+
+    /* ── Modal ── */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      z-index: 999;
+      padding: 30px;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal {
+      width: min(960px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #1a1a1a;
+      border: 1px solid #333;
+      border-radius: 18px;
+      padding: 26px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 22px;
+    }
+
+    .modal-header h2 { margin: 0; }
+
+    /* ── Grid de detalhes ── */
+    .modal-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .detail-card {
+      background: #111;
+      border: 1px solid #333;
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .detail-card small {
+      display: block;
+      color: #aaa;
+      margin-bottom: 6px;
+    }
+
+    .detail-card strong,
+    .detail-card span { word-break: break-word; }
+
+    .full { grid-column: 1 / -1; }
+
+    /* ── Lista de produtos ── */
+    .produtos-lista { display: grid; gap: 10px; }
+
+    .produto-item {
+      background: #111;
+      border: 1px solid #333;
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    /* ── Seção de rastreio ── */
+    .rastreio-section {
+      margin-top: 24px;
+      background: #111;
+      border: 1px solid #3498db44;
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .rastreio-section h3 {
+      margin: 0 0 16px;
+      font-size: 16px;
+      color: #3498db;
+    }
+
+    .rastreio-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr auto;
+      gap: 12px;
+      align-items: end;
+    }
+
+    .rastreio-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .rastreio-field label {
+      font-size: 12px;
+      color: #aaa;
+    }
+
+    .rastreio-field input {
+      background: #1a1a1a;
+      border: 1px solid #444;
+      color: white;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      width: 100%;
+    }
+
+    .rastreio-field input:focus {
+      outline: none;
+      border-color: #3498db;
+    }
+
+    .rastreio-field input[type="date"]::-webkit-calendar-picker-indicator {
+      filter: invert(1);
+      cursor: pointer;
+    }
+
+    .btn-rastreio {
+      background: #3498db;
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 14px;
+      white-space: nowrap;
+      height: 42px;
+    }
+
+    .btn-rastreio:hover { background: #2980b9; opacity: 1; }
+
+    .rastreio-atual {
+      margin-top: 14px;
+      padding: 12px 16px;
+      background: #1a1a1a;
+      border: 1px solid #3498db33;
+      border-radius: 10px;
+      font-size: 13px;
+      color: #aaa;
+      display: none;
+    }
+
+    .rastreio-atual.visivel { display: block; }
+    .rastreio-atual span { color: white; font-weight: bold; }
+
+    /* ── Timeline de status ── */
+    .status-timeline {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .timeline-step {
+      background: #1a1a1a;
+      border: 1px solid #333;
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+      color: #777;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .timeline-step.active {
+      background: #ffffff;
+      color: #111;
+      border-color: #ffffff;
+    }
+
+    .timeline-step.cancelado {
+      background: #e74c3c;
+      color: #fff;
+      border-color: #e74c3c;
+    }
+
+    /* ── Responsivo tablet ── */
+    @media (max-width: 900px) {
+      .summary { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    /* ── Responsivo celular ── */
+    @media (max-width: 600px) {
+      body { padding: 14px; }
+
+      /* Header */
+      .top-bar { gap: 10px; }
+      .top-bar h1 { font-size: 16px; line-height: 1.2; }
+      .btn-logout { padding: 6px 12px; font-size: 12px; white-space: nowrap; }
+
+      /* Filtros */
+      .filtros { flex-direction: column; gap: 10px; }
+      .filtros input,
+      .filtros select { width: 100%; }
+
+      /* Cards de resumo: 2 colunas */
+      .summary { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .summary-card { padding: 14px; }
+      .summary-card strong { font-size: 20px; }
+
+      /* Tabela — vira cards em mobile */
+      .table-wrapper { border-radius: 0; }
+
+      table, thead, tbody, th, td, tr { display: block; }
+
+      thead { display: none; }
+
+      tr {
+        background: #1a1a1a;
+        border: 1px solid #333;
+        border-radius: 12px;
+        margin-bottom: 12px;
+        padding: 14px;
+      }
+
+      tr:hover { background: #1a1a1a; }
+
+      td {
+        border: none;
+        padding: 4px 0;
+        font-size: 13px;
+        display: flex;
+        gap: 8px;
+        align-items: flex-start;
+      }
+
+      td::before {
+        content: attr(data-label);
+        color: #777;
+        font-size: 11px;
+        font-weight: bold;
+        text-transform: uppercase;
+        min-width: 80px;
+        flex-shrink: 0;
+        padding-top: 2px;
+      }
+
+      /* Modal em tela cheia no celular */
+      .modal-overlay { padding: 0; align-items: flex-end; }
+
+      .modal {
+        width: 100%;
+        max-height: 92vh;
+        border-radius: 18px 18px 0 0;
+        padding: 20px 16px;
+      }
+
+      .modal-grid { grid-template-columns: 1fr; }
+
+      /* Rastreio */
+      .rastreio-grid { grid-template-columns: 1fr; gap: 10px; }
+      .btn-rastreio { width: 100%; height: auto; padding: 12px; }
+
+      /* Timeline */
+      .status-timeline { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ── Header com botão de logout ── -->
+  <div class="top-bar">
+    <h1>Dashboard de Pedidos, Forja Run</h1>
+    <button class="btn-logout" onclick="logout()">⎋ Sair</button>
+  </div>
+
+  <div class="filtros">
+    <input type="text" id="buscaPedido" placeholder="Buscar por cliente ou e-mail...">
+    <select id="filtroStatus">
+      <option value="todos">Todos Status</option>
+      <option value="pendente">Pendente</option>
+      <option value="pago">Pago</option>
+      <option value="separando">Separando</option>
+      <option value="enviado">Enviado</option>
+      <option value="entregue">Entregue</option>
+      <option value="cancelado">Cancelado</option>
+    </select>
+  </div>
+
+  <section class="summary">
+    <div class="summary-card">
+      <p>Total de pedidos</p>
+      <strong id="totalPedidos">0</strong>
+    </div>
+    <div class="summary-card">
+      <p>Total vendido</p>
+      <strong id="totalVendido">R$ 0,00</strong>
+    </div>
+    <div class="summary-card">
+      <p>Pendentes</p>
+      <strong id="totalPendentes">0</strong>
+    </div>
+    <div class="summary-card">
+      <p>Pagos</p>
+      <strong id="totalPagos">0</strong>
+    </div>
+    <div class="summary-card">
+      <p>Enviados</p>
+      <strong id="totalEnviados">0</strong>
+    </div>
+  </section>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Cliente</th>
+          <th>Email</th>
+          <th>Telefone</th>
+          <th>Produto</th>
+          <th>Qtd</th>
+          <th>Total</th>
+          <th>Status</th>
+          <th>Data</th>
+          <th>Ação</th>
+        </tr>
+      </thead>
+      <tbody id="pedidosTabela"></tbody>
+    </table>
+  </div>
+
+  <!-- ── Seção de avaliações ── -->
+  <section style="margin-top:50px;">
+    <h2 style="margin-bottom:20px;">Avaliações de Clientes</h2>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nome</th>
+            <th>Email</th>
+            <th>Nota</th>
+            <th>Comentário</th>
+            <th>Status</th>
+            <th>Ação</th>
+          </tr>
+        </thead>
+        <tbody id="feedbackTabela"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ── Modal de detalhes ── -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+
+      <div class="modal-header">
+        <h2 id="modalTitulo">Detalhes do pedido</h2>
+        <button onclick="fecharDetalhes()">Fechar</button>
+      </div>
+
+      <div id="modalConteudo"></div>
+
+      <div class="rastreio-section">
+        <h3>📦 Informações de Rastreio</h3>
+
+        <div class="rastreio-grid">
+          <div class="rastreio-field">
+            <label for="inputTransportadora">Transportadora</label>
+            <input type="text" id="inputTransportadora" placeholder="Ex: Correios, Jadlog...">
+          </div>
+          <div class="rastreio-field">
+            <label for="inputCodRastreio">Código de rastreio</label>
+            <input type="text" id="inputCodRastreio" placeholder="Ex: BR123456789BR">
+          </div>
+          <div class="rastreio-field">
+            <label for="inputPrevisao">Previsão de entrega</label>
+            <input type="date" id="inputPrevisao">
+          </div>
+          <button class="btn-rastreio" onclick="salvarRastreio()">Salvar rastreio</button>
+        </div>
+
+        <div class="rastreio-atual" id="rastreioAtual">
+          Rastreio cadastrado — Transportadora: <span id="rastreioTransportadora">—</span> &nbsp;|&nbsp;
+          Código: <span id="rastreioCodigoAtual">—</span> &nbsp;|&nbsp;
+          Previsão: <span id="rastreioPrevisaoAtual">—</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    if (sessionStorage.getItem("forja_auth") !== "1") {
+      window.location.href = "login.html";
+    }
+
+    let pedidosGlobais   = [];
+    let pedidoModalAtual = null;
+
+    /* ── Utilitários ── */
+    function formatarMoeda(valor) {
+      return Number(valor).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    }
+
+    function normalizarProdutos(produtos) {
+      return Array.isArray(produtos) ? produtos : JSON.parse(produtos || "[]");
+    }
+
+    function formatarData(dataStr) {
+      return new Date(dataStr).toLocaleString("pt-BR");
+    }
+
+    function formatarDataISO(dataStr) {
+      if (!dataStr) return "";
+      return dataStr.split("T")[0];
+    }
+
+    /* ── Carregar pedidos ── */
+    async function carregarPedidos() {
+      try {
+        const response = await fetch("http://127.0.0.1:3000/api/pedidos");
+        const pedidos  = await response.json();
+
+        pedidosGlobais = pedidos;
+
+        const busca        = document.getElementById("buscaPedido").value.toLowerCase();
+        const filtroStatus = document.getElementById("filtroStatus").value;
+
+        const pedidosFiltrados = pedidos.filter((pedido) => {
+          const nome   = (pedido.nome  || "").toLowerCase();
+          const email  = (pedido.email || "").toLowerCase();
+          const status = (pedido.status || "pendente").toLowerCase();
+
+          const correspondeBusca  = nome.includes(busca) || email.includes(busca);
+          const correspondeStatus = filtroStatus === "todos" || status === filtroStatus;
+
+          return correspondeBusca && correspondeStatus;
+        });
+
+        atualizarResumo(pedidos);
+        renderizarTabela(pedidosFiltrados);
+
+      } catch (err) {
+        console.error("Erro ao buscar pedidos:", err);
+      }
+    }
+
+    /* ── Resumo ── */
+    function atualizarResumo(pedidos) {
+      const totalVendido = pedidos
+        .filter((p) => p.status !== "cancelado")
+        .reduce((acc, p) => acc + Number(p.valor_total), 0);
+
+      document.getElementById("totalPedidos").textContent   = pedidos.length;
+      document.getElementById("totalVendido").textContent   = formatarMoeda(totalVendido);
+      document.getElementById("totalPendentes").textContent = pedidos.filter((p) => p.status === "pendente").length;
+      document.getElementById("totalPagos").textContent     = pedidos.filter((p) => p.status === "pago").length;
+      document.getElementById("totalEnviados").textContent  = pedidos.filter((p) => p.status === "enviado").length;
+    }
+
+    /* ── Tabela ── */
+    function renderizarTabela(pedidos) {
+      const tabela = document.getElementById("pedidosTabela");
+      tabela.innerHTML = "";
+
+      if (pedidos.length === 0) {
+        tabela.innerHTML = `<tr><td colspan="10" style="color:#aaa;">Nenhum pedido encontrado.</td></tr>`;
+        return;
+      }
+
+      pedidos.forEach((pedido) => {
+        const produtos      = normalizarProdutos(pedido.produtos);
+        const nomesProdutos = produtos.map((p) => p.nome).join(", ");
+        const quantidades   = produtos.map((p) => p.quantidade || 1).join(", ");
+        const statusClasse  = (pedido.status || "pendente").toLowerCase();
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td data-label="ID">${pedido.id}</td>
+          <td data-label="Cliente">${pedido.nome}</td>
+          <td data-label="Email">${pedido.email}</td>
+          <td data-label="Telefone">${pedido.telefone || "N/A"}</td>
+          <td data-label="Produto">${nomesProdutos}</td>
+          <td data-label="Qtd">${quantidades}</td>
+          <td data-label="Total">${formatarMoeda(pedido.valor_total)}</td>
+          <td data-label="Status"><span class="status ${statusClasse}">${pedido.status}</span></td>
+          <td data-label="Data">${formatarData(pedido.created_at)}</td>
+          <td data-label="Ação">
+            <button class="details-btn" onclick="abrirDetalhes(${pedido.id})">Ver detalhes</button>
+            <br>
+            <select id="status-${pedido.id}">
+              <option value="pendente">Pendente</option>
+              <option value="pago">Pago</option>
+              <option value="separando">Separando</option>
+              <option value="enviado">Enviado</option>
+              <option value="entregue">Entregue</option>
+              <option value="cancelado">Cancelado</option>
+            </select>
+            <button onclick="atualizarStatus(${pedido.id})">Salvar</button>
+          </td>
+        `;
+
+        tabela.appendChild(tr);
+        document.getElementById(`status-${pedido.id}`).value = pedido.status;
+      });
+    }
+
+    /* ── Modal de detalhes ── */
+    /* ── Timeline de status ── */
+    function gerarLinhaStatus(statusAtual) {
+      if (statusAtual === "cancelado") {
+        return `
+          <div class="status-timeline">
+            <div class="timeline-step cancelado">Cancelado</div>
+          </div>
+        `;
+      }
+
+      const status  = ["pendente", "pago", "separando", "enviado", "entregue"];
+      const labels  = ["Pendente", "Pago", "Separando", "Enviado", "Entregue"];
+      const indexAtual = status.indexOf(statusAtual);
+
+      return `
+        <div class="status-timeline">
+          ${status.map((s, index) => `
+            <div class="timeline-step ${index <= indexAtual ? "active" : ""}">
+              ${labels[index]}
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function abrirDetalhes(id) {
+      const pedido = pedidosGlobais.find((item) => item.id === id);
+      if (!pedido) return;
+
+      pedidoModalAtual = pedido;
+
+      const produtos     = normalizarProdutos(pedido.produtos);
+      const statusClasse = (pedido.status || "pendente").toLowerCase();
+
+      document.getElementById("modalTitulo").textContent = `Pedido #${pedido.id}`;
+
+      const produtosHtml = produtos.map((p) => `
+        <div class="produto-item">
+          <strong>${p.nome}</strong><br>
+          Quantidade: ${p.quantidade || 1}<br>
+          Tamanho: ${p.tamanho || "N/A"}<br>
+          Preço unitário: ${formatarMoeda(p.preco_unitario || 0)}
+        </div>
+      `).join("");
+
+      document.getElementById("modalConteudo").innerHTML = `
+        <div class="modal-grid">
+          <div class="detail-card"><small>Cliente</small><strong>${pedido.nome}</strong></div>
+          <div class="detail-card full">
+            <small>Status do pedido</small>
+            <span class="status ${statusClasse}">${pedido.status}</span>
+            ${gerarLinhaStatus(pedido.status || "pendente")}
+          </div>
+          <div class="detail-card"><small>Email</small><span>${pedido.email}</span></div>
+          <div class="detail-card"><small>Telefone</small><span>${pedido.telefone || "N/A"}</span></div>
+          <div class="detail-card"><small>CPF</small><span>${pedido.cpf || "N/A"}</span></div>
+          <div class="detail-card"><small>CEP</small><span>${pedido.cep || "N/A"}</span></div>
+          <div class="detail-card full"><small>Endereço</small><span>${pedido.endereco || "N/A"}</span></div>
+          <div class="detail-card full"><small>Complemento</small><span>${pedido.complemento || "N/A"}</span></div>
+          <div class="detail-card"><small>Total</small><strong>${formatarMoeda(pedido.valor_total)}</strong></div>
+          <div class="detail-card"><small>Data</small><span>${formatarData(pedido.created_at)}</span></div>
+          <div class="detail-card full">
+            <small>Produtos</small>
+            <div class="produtos-lista">${produtosHtml}</div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("inputTransportadora").value = pedido.transportadora  || "";
+      document.getElementById("inputCodRastreio").value    = pedido.codigo_rastreio || "";
+      document.getElementById("inputPrevisao").value       = formatarDataISO(pedido.previsao_entrega);
+
+      const rastreioAtual = document.getElementById("rastreioAtual");
+      if (pedido.codigo_rastreio) {
+        document.getElementById("rastreioTransportadora").textContent = pedido.transportadora  || "—";
+        document.getElementById("rastreioCodigoAtual").textContent    = pedido.codigo_rastreio;
+        document.getElementById("rastreioPrevisaoAtual").textContent  = pedido.previsao_entrega
+          ? new Date(pedido.previsao_entrega + "T00:00:00").toLocaleDateString("pt-BR")
+          : "—";
+        rastreioAtual.classList.add("visivel");
+      } else {
+        rastreioAtual.classList.remove("visivel");
+      }
+
+      document.getElementById("modalOverlay").classList.add("active");
+    }
+
+    function fecharDetalhes() {
+      document.getElementById("modalOverlay").classList.remove("active");
+      pedidoModalAtual = null;
+    }
+
+    /* ── Salvar rastreio ── */
+    async function salvarRastreio() {
+      if (!pedidoModalAtual) return;
+
+      const transportadora   = document.getElementById("inputTransportadora").value.trim();
+      const codigo_rastreio  = document.getElementById("inputCodRastreio").value.trim();
+      const previsao_entrega = document.getElementById("inputPrevisao").value;
+
+      if (!transportadora || !codigo_rastreio) {
+        alert("Preencha ao menos a transportadora e o código de rastreio.");
+        return;
+      }
+
+      try {
+        const response = await fetch(
+          `http://127.0.0.1:3000/api/pedidos/${pedidoModalAtual.id}/rastreio`,
+          {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ transportadora, codigo_rastreio, previsao_entrega })
+          }
+        );
+
+        const data = await response.json();
+
+        if (data.success) {
+          alert("Rastreio salvo com sucesso!");
+
+          const idx = pedidosGlobais.findIndex((p) => p.id === pedidoModalAtual.id);
+          if (idx !== -1) {
+            pedidosGlobais[idx].transportadora   = transportadora;
+            pedidosGlobais[idx].codigo_rastreio  = codigo_rastreio;
+            pedidosGlobais[idx].previsao_entrega = previsao_entrega;
+            pedidoModalAtual = pedidosGlobais[idx];
+          }
+
+          document.getElementById("rastreioTransportadora").textContent = transportadora;
+          document.getElementById("rastreioCodigoAtual").textContent    = codigo_rastreio;
+          document.getElementById("rastreioPrevisaoAtual").textContent  = previsao_entrega
+            ? new Date(previsao_entrega + "T00:00:00").toLocaleDateString("pt-BR")
+            : "—";
+          document.getElementById("rastreioAtual").classList.add("visivel");
+
+        } else {
+          alert("Erro ao salvar rastreio.");
+        }
+      } catch (err) {
+        console.error("Erro ao salvar rastreio:", err);
+        alert("Erro de conexão ao salvar rastreio.");
+      }
+    }
+
+    /* ── Atualizar status ── */
+    async function atualizarStatus(id) {
+      const select     = document.getElementById(`status-${id}`);
+      const novoStatus = select.value;
+
+      try {
+        const response = await fetch(`http://127.0.0.1:3000/api/pedidos/${id}/status`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ status: novoStatus })
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+          alert("Status atualizado com sucesso!");
+          carregarPedidos();
+        } else {
+          alert("Erro ao atualizar status.");
+        }
+      } catch (err) {
+        console.error("Erro ao atualizar status:", err);
+        alert("Erro de conexão ao atualizar status.");
+      }
+    }
+
+    /* ── Fechar modal clicando no overlay ── */
+    document.getElementById("modalOverlay").addEventListener("click", function (e) {
+      if (e.target === this) fecharDetalhes();
+    });
+
+    /* ── Eventos de filtro ── */
+    document.getElementById("buscaPedido").addEventListener("input", carregarPedidos);
+    document.getElementById("filtroStatus").addEventListener("change", carregarPedidos);
+
+    /* ── Feedbacks ── */
+    async function carregarFeedbacks() {
+      try {
+        const response = await fetch("http://127.0.0.1:3000/api/feedbacks");
+        const feedbacks = await response.json();
+
+        const tabela = document.getElementById("feedbackTabela");
+        tabela.innerHTML = "";
+
+        if (feedbacks.length === 0) {
+          tabela.innerHTML = `<tr><td colspan="7" style="color:#aaa;">Nenhuma avaliação encontrada.</td></tr>`;
+          return;
+        }
+
+        feedbacks.forEach((feedback) => {
+          const statusClasse = feedback.status === "aprovado"
+            ? "pago"
+            : feedback.status === "rejeitado"
+            ? "cancelado"
+            : "pendente";
+
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td data-label="ID">${feedback.id}</td>
+            <td data-label="Nome">${feedback.nome || "Cliente"}</td>
+            <td data-label="Email">${feedback.email}</td>
+            <td data-label="Nota">${feedback.rating} ⭐</td>
+            <td data-label="Comentário">${feedback.comment}</td>
+            <td data-label="Status"><span class="status ${statusClasse}">${feedback.status}</span></td>
+            <td data-label="Ação" style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button onclick="atualizarFeedback(${feedback.id}, 'aprovado')" style="background:#27ae60; color:#fff;">Aprovar</button>
+              <button onclick="atualizarFeedback(${feedback.id}, 'rejeitado')" style="background:#e74c3c; color:#fff;">Rejeitar</button>
+            </td>
+          `;
+          tabela.appendChild(tr);
+        });
+
+      } catch (err) {
+        console.error("Erro ao buscar feedbacks:", err);
+      }
+    }
+
+    async function atualizarFeedback(id, status) {
+      try {
+        const response = await fetch(`http://127.0.0.1:3000/api/feedbacks/${id}/status`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ status })
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+          alert("Feedback atualizado!");
+          carregarFeedbacks();
+        } else {
+          alert("Erro ao atualizar feedback.");
+        }
+      } catch (err) {
+        console.error("Erro ao atualizar feedback:", err);
+        alert("Erro de conexão ao atualizar feedback.");
+      }
+    }
+
+    /* ── Carga inicial ── */
+    function logout() {
+      sessionStorage.removeItem("forja_auth");
+      window.location.href = "login.html";
+    }
+
+    carregarPedidos();
+    carregarFeedbacks();
+  </script>
+
+</body>
+</html>

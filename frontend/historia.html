@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Marca | Forja Run</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="header">
+  <div class="logo">FORJA RUN</div>
+
+  <nav class="nav">
+    <a href="index.html">Início</a>
+    <a href="catalogo.html">Produtos</a>
+    <a href="historia.html">A Marca</a>
+    <a href="#footer-contato">Contato</a>
+    <a href="termos.html">Termos</a>
+  </nav>
+
+  <div class="header-actions">
+    <button class="cart-btn" onclick="toggleCart()" aria-label="Abrir carrinho">
+      🛍️
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+
+    <button class="menu-toggle">☰</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="brand-hero">
+  <div class="container">
+    <span class="brand-tag">A MARCA</span>
+    <h1>FORJA RUN</h1>
+    <p>Nascida na disciplina. Construída na constância.</p>
+  </div>
+</section>
+
+<!-- HISTÓRIA -->
+<section class="brand-story">
+  <div class="container story-grid">
+
+    <div class="story-text">
+      <h2>NÃO É SÓ ROUPA</h2>
+      <p>
+        A Forja Run nasceu com um propósito claro, representar pessoas que não param.
+        Pessoas que acordam cedo, treinam, trabalham, evoluem e seguem firmes mesmo quando ninguém está vendo.
+      </p>
+
+      <p>
+        Cada peça carrega uma ideia, disciplina diária, evolução constante e foco absoluto.
+        Não é sobre aparência, é sobre mentalidade.
+      </p>
+
+      <p>
+        Vestir Forja Run é lembrar todos os dias do seu compromisso com você mesmo.
+      </p>
+    </div>
+
+    <div class="story-image">
+      <img src="https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&fit=crop&w=900&q=80" alt="Corrida Forja">
+    </div>
+
+  </div>
+</section>
+
+<!-- PILARES -->
+<section class="brand-values">
+  <div class="container">
+
+    <h2>NOSSOS PILARES</h2>
+
+    <div class="values-grid">
+
+      <div class="value-card">
+        <h3>FOCO</h3>
+        <p>Manter o objetivo claro, independente das dificuldades.</p>
+      </div>
+
+      <div class="value-card">
+        <h3>DISCIPLINA</h3>
+        <p>Fazer o que precisa ser feito, todos os dias.</p>
+      </div>
+
+      <div class="value-card">
+        <h3>EVOLUÇÃO</h3>
+        <p>Buscar ser melhor hoje do que ontem.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- DIFERENCIAL -->
+<section class="brand-diff">
+  <div class="container diff-content">
+
+    <div class="diff-text">
+      <h2>POR QUE FORJA?</h2>
+      <p>
+        Porque evolução não acontece por acaso. Ela é construída, no esforço, na repetição e na consistência.
+      </p>
+
+      <p>
+        A Forja Run não é sobre moda. É sobre identidade.
+      </p>
+    </div>
+
+    <div class="diff-image">
+      <img src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=900&q=80" alt="Treino Forja">
+    </div>
+
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <h2>COMECE SUA EVOLUÇÃO AGORA</h2>
+  <a href="catalogo.html" class="btn primary">VER PRODUTOS</a>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer" id="footer-contato">
+  <div class="container">
+    <h3>FORJA RUN</h3>
+    <p>Vista sua melhor versão.</p>
+
+    <div class="links">
+      <a href="index.html">Início</a>
+      <a href="catalogo.html">Produtos</a>
+      <a href="historia.html">A Marca</a>
+      <a href="termos.html">Termos</a>
+    </div>
+
+    <div class="footer-contact">
+      <a href="mailto:contato@forjarun.com.br">contato@forjarun.com.br</a>
+    <a href="https://instagram.com/aforja.oficial_" target="_blank">@aforja.oficial_</a>
+    </div>
+
+    <p class="copy">© 2026 Forja Run</p>
+  </div>
+</footer>
+
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+
+<aside class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3>Carrinho</h3>
+    <button class="cart-close" onclick="closeCart()">✕</button>
+  </div>
+
+  <div class="cart-progress">
+    <p>Seu carrinho</p>
+    <small id="cartProgressText">Adicione produtos ao carrinho.</small>
+  </div>
+
+  <div class="cart-body" id="cartBody">
+  </div>
+
+  <div class="cart-footer" id="cartFooter">
+    <div class="cart-total-line">
+      <span>Subtotal</span>
+      <strong id="cartSubtotal">R$ 0,00</strong>
+    </div>
+
+<a href="checkout.html" class="cart-finish-btn">FINALIZAR A COMPRA</a>
+    <button class="cart-continue-btn" onclick="closeCart()">CONTINUAR COMPRANDO</button>
+  </div>
+</aside>
+<script src="script.js"></script>
+</body>
+</html>

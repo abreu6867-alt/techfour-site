@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo | Forja Run</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section class="catalog-products">
+  <div class="container">
+    <div class="catalog-grid">
+
+      <article class="catalog-card" data-category="camisetas">
+        <a href="produto.html?produto=camiseta-forja" class="catalog-image">
+          <img src="camiseta.jpg" alt="Camiseta Forja Run">
+        </a>
+
+        <div class="catalog-info">
+          <h3>Camiseta Performance Forja Run</h3>
+          <p class="catalog-price">R$ 89,90</p>
+
+          <div class="catalog-actions">
+            <a href="produto.html?produto=camiseta-forja" class="btn small">Ver produto</a>
+            <button class="cart-icon-btn" onclick="addToCart('Camiseta Performance Forja Run', 89.90, 'camiseta.jpg')">🛒</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="catalog-card" data-category="acessorios">
+        <a href="produto.html?produto=bone-forja" class="catalog-image">
+          <img src="bone.jpg" alt="Boné Forja Run">
+        </a>
+
+        <div class="catalog-info">
+          <h3>Boné Performance Forja Run</h3>
+          <p class="catalog-price">R$ 119,90</p>
+
+          <div class="catalog-actions">
+            <a href="produto.html?produto=bone-forja" class="btn small">Ver produto</a>
+            <button class="cart-icon-btn" onclick="addToCart('Boné Performance Forja Run', 119.90, 'bone.jpg')">🛒</button>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+      <script src="script.js"></script>
+</body>
+</html>

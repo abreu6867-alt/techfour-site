@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Termos e Privacidade | Forja Run</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="header">
+  <div class="logo">FORJA RUN</div>
+
+  <nav class="nav">
+    <a href="index.html">Início</a>
+    <a href="catalogo.html">Produtos</a>
+    <a href="historia.html">A Marca</a>
+    <a href="#footer-contato">Contato</a>
+    <a href="termos.html">Termos</a>
+  </nav>
+
+  <div class="header-actions">
+    <button class="cart-btn" onclick="toggleCart()" aria-label="Abrir carrinho">
+      🛍️
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+
+    <button class="menu-toggle">☰</button>
+  </div>
+</header>
+
+<section class="terms">
+  <div class="container">
+
+    <h1>Termos de Uso e Política de Privacidade</h1>
+
+    <div class="terms-content">
+
+      <h2>1. Informações Gerais</h2>
+      <p>
+        Este site tem como objetivo apresentar e comercializar produtos da marca Forja Run.
+        Ao utilizar este site, você concorda com os termos descritos abaixo.
+      </p>
+
+      <h2>2. Uso do Site</h2>
+      <p>
+        O usuário compromete-se a utilizar este site de forma adequada, não praticando atividades que prejudiquem a plataforma ou outros usuários.
+      </p>
+
+      <h2>3. Produtos e Compras</h2>
+      <p>
+        Os produtos disponíveis podem sofrer alterações de preço, disponibilidade e descrição sem aviso prévio.
+      </p>
+
+      <h2>4. Pagamentos</h2>
+      <p>
+        Os pagamentos são realizados por meio de plataformas seguras externas. A Forja Run não armazena dados de cartão de crédito.
+      </p>
+
+      <h2>5. Privacidade</h2>
+      <p>
+        Respeitamos sua privacidade. As informações coletadas são utilizadas apenas para melhorar sua experiência no site e processar pedidos.
+      </p>
+
+      <h2>6. Cookies</h2>
+      <p>
+        Utilizamos cookies para melhorar a navegação, personalizar conteúdo e analisar o tráfego do site.
+      </p>
+
+      <h2>7. Alterações</h2>
+      <p>
+        Estes termos podem ser atualizados a qualquer momento, sem aviso prévio.
+      </p>
+
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <h2>PRONTO PARA EVOLUIR?</h2>
+  <a href="catalogo.html" class="btn primary">VER PRODUTOS</a>
+</section>
+
+<footer class="footer" id="footer-contato">
+  <div class="container">
+    <h3>FORJA RUN</h3>
+    <p>Vista sua melhor versão.</p>
+
+    <div class="links">
+      <a href="index.html">Início</a>
+      <a href="catalogo.html">Produtos</a>
+      <a href="historia.html">A Marca</a>
+      <a href="termos.html">Termos</a>
+    </div>
+
+    <div class="footer-contact">
+      <a href="mailto:contato@forjarun.com.br">contato@forjarun.com.br</a>
+     <a href="https://instagram.com/aforja.oficial_" target="_blank">@aforja.oficial_</a>
+
+    <p class="copy">© 2026 Forja Run</p>
+  </div>
+</footer>
+
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+
+<aside class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3>Carrinho</h3>
+    <button class="cart-close" onclick="closeCart()">✕</button>
+  </div>
+
+  <div class="cart-progress">
+    <p>Seu carrinho</p>
+    <small id="cartProgressText">Adicione produtos ao carrinho.</small>
+  </div>
+
+  <div class="cart-body" id="cartBody">
+  </div>
+
+  <div class="cart-footer" id="cartFooter">
+    <div class="cart-total-line">
+      <span>Subtotal</span>
+      <strong id="cartSubtotal">R$ 0,00</strong>
+    </div>
+
+   <a href="checkout.html" class="cart-finish-btn">FINALIZAR A COMPRA</a>
+    <button class="cart-continue-btn" onclick="closeCart()">CONTINUAR COMPRANDO</button>
+  </div>
+</aside>
+<script src="script.js"></script>
+</body>
+</html>
