@@ -377,5 +377,5 @@ app.put("/api/feedbacks/:id/status", async (req, res) => {
 });
 
 app.listen(3000, () => {
-  console.log("Servidor rodando em http://127.0.0.1:3000");
+  console.log("https://forja-backend-khd3.onrender.co/api/feedback");
 });
