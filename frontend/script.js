@@ -523,7 +523,7 @@ async function comprar() {
       };
     });
 
-    const response = await fetch("http://127.0.0.1:3000/create-payment", {
+    const response = await fetch("https://forja-backend-khd3.onrender.co/create-payment", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ cart: cartParaBackend, cliente })
@@ -571,7 +571,7 @@ async function enviarAvaliacaoReal(event) {
   }
 
   try {
-    const response = await fetch("http://127.0.0.1:3000/api/feedback", {
+    const response = await fetch("https://forja-backend-khd3.onrender.com/api/feedbacks", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ email, rating: Number(rating), comment })
