@@ -18,11 +18,10 @@ const client = new mercadopago.MercadoPagoConfig({
 
 // BANCO
 const db = new Pool({
-  user: "postgres",
-  host: "localhost",
-  database: "postgres",
-  password: "forja0283",
-  port: 5432,
+  connectionString: process.env.DATABASE_URL,
+  ssl: {
+    rejectUnauthorized: false
+  }
 });
 
 // E-MAIL
@@ -377,5 +376,5 @@ app.put("/api/feedbacks/:id/status", async (req, res) => {
 });
 
 app.listen(3000, () => {
-  console.log("https://forja-backend-khd3.onrender.co/api/feedback");
+  console.log("Servidor rodando em http://127.0.0.1:3000");
 });
