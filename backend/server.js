@@ -64,6 +64,14 @@ db.connect()
     console.error("Erro ao conectar no PostgreSQL:", err.message);
   });
 
+// CUPONS DE FRETE GRÁTIS
+// Para adicionar novos cupons, basta incluir mais entradas aqui
+const CUPONS_FRETE_GRATIS = [
+  "FRETEFREE",
+  "FORJAFRETE",
+  "AMIGOFRETE"
+];
+
 // ROTAS BÁSICAS
 app.get("/", (req, res) => {
   res.send("Backend da Forja rodando 🚀");
@@ -73,6 +81,28 @@ app.get("/api/status", (req, res) => {
   res.json({
     mensagem: "API da Forja funcionando 🚀"
   });
+});
+
+// VALIDAR CUPOM
+app.post("/api/cupom", (req, res) => {
+  const { cupom } = req.body;
+
+  if (!cupom) {
+    return res.status(400).json({ valido: false, mensagem: "Cupom não informado." });
+  }
+
+  const codigo = cupom.trim().toUpperCase();
+
+  if (CUPONS_FRETE_GRATIS.includes(codigo)) {
+    return res.json({
+      valido: true,
+      tipo: "frete_gratis",
+      desconto: 18.90,
+      mensagem: "Cupom de frete grátis aplicado!"
+    });
+  }
+
+  return res.json({ valido: false, mensagem: "Cupom inválido." });
 });
 
 // FEEDBACK — só salva no banco, sem e-mail aqui
@@ -100,7 +130,7 @@ app.post("/api/feedback", async (req, res) => {
 // CRIAR PAGAMENTO
 app.post("/create-payment", async (req, res) => {
   try {
-    const { cart, cliente } = req.body;
+    const { cart, cliente, cupom } = req.body;
 
     if (!cart || !Array.isArray(cart) || cart.length === 0) {
       return res.status(400).json({ error: "Carrinho inválido" });
@@ -116,7 +146,7 @@ app.post("/create-payment", async (req, res) => {
       },
       "bone-forja": {
         nome: "Boné Performance Forja Run",
-        preco: 119.90
+        preco: 97.90
       }
     };
 
@@ -147,7 +177,18 @@ app.post("/create-payment", async (req, res) => {
       });
     }
 
-    const frete = 18.90;
+    // Frete
+    let frete = 18.90;
+
+    // Valida cupom no backend (não confia só no frontend)
+    if (cupom) {
+      const codigoCupom = cupom.trim().toUpperCase();
+      if (CUPONS_FRETE_GRATIS.includes(codigoCupom)) {
+        frete = 0;
+        console.log("Cupom de frete grátis aplicado:", codigoCupom);
+      }
+    }
+
     valor += frete;
 
     if (cliente) {

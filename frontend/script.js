@@ -218,7 +218,7 @@ const productDatabase = {
 
   "bone-forja": {
     name: "Boné Performance Forja Run",
-    price: 119.90,
+    price: 97.90,
     image: "bone.jpg",
     description: "Boné performance Forja Run leve e respirável, com design esportivo e ajuste confortável para acompanhar sua rotina.",
     sizes: ["Único"]
@@ -293,7 +293,6 @@ function addCurrentProductToCart() {
   const sizeSelect = document.getElementById("productSize");
   const selectedSize = sizeSelect ? sizeSelect.value : "Único";
 
-  // Salva só o nome do arquivo — o caminho ./assets/ é montado na hora de exibir
   addToCart(product.name, product.price, product.image, selectedSize, currentQuantity);
 }
 
@@ -303,8 +302,9 @@ function buyNow() {
 }
 
 /* CHECKOUT */
-let checkoutShippingValue = 0;
+let checkoutShippingValue = 18.90;
 let checkoutDiscountValue = 0;
+let cupomAplicado = "";
 
 function getCheckoutSubtotal() {
   const cart = getCart();
@@ -375,7 +375,13 @@ function simulateShipping() {
     return;
   }
 
-  checkoutShippingValue = 18.90;
+  // Se já tem cupom de frete grátis aplicado, frete continua 0
+  if (cupomAplicado) {
+    checkoutShippingValue = 0;
+    checkoutDiscountValue = 18.90;
+  } else {
+    checkoutShippingValue = 18.90;
+  }
 
   shippingBox.innerHTML = `
     <div class="shipping-option active">
@@ -383,38 +389,77 @@ function simulateShipping() {
         <strong>Entrega padrão</strong>
         <p>Prazo estimado de 5 a 8 dias úteis</p>
       </div>
-      <strong>${formatPrice(18.90)}</strong>
+      <strong>${cupomAplicado ? '<s style="color:#999;font-size:0.9rem">R$ 18,90</s> <span style="color:#111">GRÁTIS</span>' : formatPrice(18.90)}</strong>
     </div>
   `;
 
   updateCheckoutTotals();
 }
 
-function applyCoupon() {
+async function applyCoupon() {
   const couponInput = document.getElementById("couponInput");
   const couponMessage = document.getElementById("couponMessage");
 
   if (!couponInput || !couponMessage) return;
 
-  const code = couponInput.value.trim().toUpperCase();
-  const subtotal = getCheckoutSubtotal();
+  const code = couponInput.value.trim();
 
   if (!code) {
+    cupomAplicado = "";
     checkoutDiscountValue = 0;
+    checkoutShippingValue = 18.90;
+    couponMessage.style.color = "#666";
     couponMessage.textContent = "Digite um cupom para aplicar.";
     updateCheckoutTotals();
     return;
   }
 
-  if (code === "FORJA10") {
-    checkoutDiscountValue = subtotal * 0.10;
-    couponMessage.textContent = "Cupom aplicado com sucesso.";
-  } else {
-    checkoutDiscountValue = 0;
-    couponMessage.textContent = "Cupom inválido.";
-  }
+  couponMessage.textContent = "Validando cupom...";
+  couponMessage.style.color = "#666";
 
-  updateCheckoutTotals();
+  try {
+    const response = await fetch("https://forja-backend-khd3.onrender.com/api/cupom", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ cupom: code })
+    });
+
+    const data = await response.json();
+
+    if (data.valido) {
+      cupomAplicado = code.toUpperCase();
+      checkoutDiscountValue = 18.90;
+      checkoutShippingValue = 18.90;
+      couponMessage.style.color = "#1a7a1a";
+      couponMessage.textContent = "✅ " + data.mensagem;
+
+      // Atualiza o shippingBox se o frete já foi calculado
+      const shippingBox = document.getElementById("shippingBox");
+      if (shippingBox && shippingBox.querySelector(".shipping-option")) {
+        shippingBox.innerHTML = `
+          <div class="shipping-option active">
+            <div>
+              <strong>Entrega padrão</strong>
+              <p>Prazo estimado de 5 a 8 dias úteis</p>
+            </div>
+            <strong><s style="color:#999;font-size:0.9rem">R$ 18,90</s> <span style="color:#111">GRÁTIS</span></strong>
+          </div>
+        `;
+      }
+    } else {
+      cupomAplicado = "";
+      checkoutDiscountValue = 0;
+      couponMessage.style.color = "#b00";
+      couponMessage.textContent = "❌ " + data.mensagem;
+    }
+
+    updateCheckoutTotals();
+
+  } catch (err) {
+    couponMessage.style.color = "#b00";
+    couponMessage.textContent = "Erro ao validar cupom. Tente novamente.";
+    console.error(err);
+  }
 }
 
 function validarCPF(cpf) {
@@ -526,7 +571,7 @@ async function comprar() {
     const response = await fetch("https://forja-backend-khd3.onrender.com/create-payment", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ cart: cartParaBackend, cliente })
+      body: JSON.stringify({ cart: cartParaBackend, cliente, cupom: cupomAplicado })
     });
 
     const data = await response.json();
