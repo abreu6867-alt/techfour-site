@@ -264,7 +264,6 @@ app.put("/api/pedidos/:id/rastreio", async (req, res) => {
 
     const pedido = result.rows[0];
 
-    // Envia e-mail usando pedido.nome (coluna correta do banco)
     await enviarEmailRastreio(
       pedido.email,
       pedido.nome,
@@ -341,110 +340,6 @@ app.get("/api/feedbacks/aprovados", async (req, res) => {
   } catch (error) {
     console.error("Erro ao buscar feedbacks aprovados:", error.message);
     res.status(500).json({ error: "Erro ao buscar feedbacks aprovados" });
-  }
-});
-app.get('/setup-db', async (req, res) => {
-  try {
-    await db.query(`
-      CREATE TABLE IF NOT EXISTS feedbacks (
-        id SERIAL PRIMARY KEY,
-        email TEXT NOT NULL,
-        rating INTEGER NOT NULL,
-        comment TEXT,
-        aprovado BOOLEAN DEFAULT false,
-        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-        nome VARCHAR(150),
-        status VARCHAR(30) DEFAULT 'pendente'
-      );
-    `);
-    res.json({ ok: true, mensagem: 'Tabela feedbacks criada (ou já existia).' });
-  } catch (err) {
-    console.error(err);
-    res.status(500).json({ ok: false, erro: err.message });
-  }
-});
-
-app.get('/setup-pedidos', async (req, res) => {
-  try {
-    await db.query(`
-      CREATE TABLE IF NOT EXISTS pedidos (
-        id SERIAL PRIMARY KEY,
-        nome TEXT,
-        email TEXT,
-        cpf TEXT,
-        telefone TEXT,
-        cep TEXT,
-        endereco TEXT,
-        complemento TEXT,
-        produtos JSONB,
-        valor_total NUMERIC,
-        status VARCHAR(30) DEFAULT 'pendente',
-        transportadora TEXT,
-        codigo_rastreio TEXT,
-        previsao_entrega TEXT,
-        external_reference TEXT,
-        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-      );
-    `);
-    res.json({ ok: true, mensagem: 'Tabela pedidos criada (ou já existia).' });
-  } catch (err) {
-    res.status(500).json({ ok: false, erro: err.message });
-  }
-});
-
-app.get('/setup-pedidos', async (req, res) => {
-  try {
-    await db.query(`
-      CREATE TABLE IF NOT EXISTS pedidos (
-        id SERIAL PRIMARY KEY,
-        nome TEXT,
-        email TEXT,
-        cpf TEXT,
-        telefone TEXT,
-        cep TEXT,
-        endereco TEXT,
-        complemento TEXT,
-        produtos JSONB,
-        valor_total NUMERIC,
-        status VARCHAR(30) DEFAULT 'pendente',
-        transportadora TEXT,
-        codigo_rastreio TEXT,
-        previsao_entrega TEXT,
-        external_reference TEXT,
-        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-      );
-    `);
-    res.json({ ok: true, mensagem: 'Tabela pedidos criada (ou já existia).' });
-  } catch (err) {
-    res.status(500).json({ ok: false, erro: err.message });
-  }
-});
-
-app.get('/setup-pedidos', async (req, res) => {
-  try {
-    await db.query(`
-      CREATE TABLE IF NOT EXISTS pedidos (
-        id SERIAL PRIMARY KEY,
-        nome TEXT,
-        email TEXT,
-        cpf TEXT,
-        telefone TEXT,
-        cep TEXT,
-        endereco TEXT,
-        complemento TEXT,
-        produtos JSONB,
-        valor_total NUMERIC,
-        status VARCHAR(30) DEFAULT 'pendente',
-        transportadora TEXT,
-        codigo_rastreio TEXT,
-        previsao_entrega TEXT,
-        external_reference TEXT,
-        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-      );
-    `);
-    res.json({ ok: true, mensagem: 'Tabela pedidos criada (ou já existia).' });
-  } catch (err) {
-    res.status(500).json({ ok: false, erro: err.message });
   }
 });
 
