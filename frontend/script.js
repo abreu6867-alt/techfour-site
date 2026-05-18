@@ -210,7 +210,7 @@ let currentQuantity = 1;
 const productDatabase = {
   "camiseta-forja": {
     name: "Camiseta Performance Forja Run",
-    price: 89.90,
+    price: 79.90,
     image: "camiseta.jpg",
     description: "Camiseta esportiva Forja Run em tecido leve e respirável, ideal para treinos e corrida. Conforto, performance e estilo para superar seus limites.",
     sizes: ["P", "M", "G", "GG"]
