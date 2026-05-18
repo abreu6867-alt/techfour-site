@@ -345,7 +345,7 @@ app.get("/api/feedbacks/aprovados", async (req, res) => {
 });
 app.get('/setup-db', async (req, res) => {
   try {
-    await pool.query(`
+    await db.query(`
       CREATE TABLE IF NOT EXISTS feedbacks (
         id SERIAL PRIMARY KEY,
         email TEXT NOT NULL,
