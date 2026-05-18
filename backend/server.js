@@ -363,6 +363,91 @@ app.get('/setup-db', async (req, res) => {
     res.status(500).json({ ok: false, erro: err.message });
   }
 });
+
+app.get('/setup-pedidos', async (req, res) => {
+  try {
+    await db.query(`
+      CREATE TABLE IF NOT EXISTS pedidos (
+        id SERIAL PRIMARY KEY,
+        nome TEXT,
+        email TEXT,
+        cpf TEXT,
+        telefone TEXT,
+        cep TEXT,
+        endereco TEXT,
+        complemento TEXT,
+        produtos JSONB,
+        valor_total NUMERIC,
+        status VARCHAR(30) DEFAULT 'pendente',
+        transportadora TEXT,
+        codigo_rastreio TEXT,
+        previsao_entrega TEXT,
+        external_reference TEXT,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+    `);
+    res.json({ ok: true, mensagem: 'Tabela pedidos criada (ou já existia).' });
+  } catch (err) {
+    res.status(500).json({ ok: false, erro: err.message });
+  }
+});
+
+app.get('/setup-pedidos', async (req, res) => {
+  try {
+    await db.query(`
+      CREATE TABLE IF NOT EXISTS pedidos (
+        id SERIAL PRIMARY KEY,
+        nome TEXT,
+        email TEXT,
+        cpf TEXT,
+        telefone TEXT,
+        cep TEXT,
+        endereco TEXT,
+        complemento TEXT,
+        produtos JSONB,
+        valor_total NUMERIC,
+        status VARCHAR(30) DEFAULT 'pendente',
+        transportadora TEXT,
+        codigo_rastreio TEXT,
+        previsao_entrega TEXT,
+        external_reference TEXT,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+    `);
+    res.json({ ok: true, mensagem: 'Tabela pedidos criada (ou já existia).' });
+  } catch (err) {
+    res.status(500).json({ ok: false, erro: err.message });
+  }
+});
+
+app.get('/setup-pedidos', async (req, res) => {
+  try {
+    await db.query(`
+      CREATE TABLE IF NOT EXISTS pedidos (
+        id SERIAL PRIMARY KEY,
+        nome TEXT,
+        email TEXT,
+        cpf TEXT,
+        telefone TEXT,
+        cep TEXT,
+        endereco TEXT,
+        complemento TEXT,
+        produtos JSONB,
+        valor_total NUMERIC,
+        status VARCHAR(30) DEFAULT 'pendente',
+        transportadora TEXT,
+        codigo_rastreio TEXT,
+        previsao_entrega TEXT,
+        external_reference TEXT,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+    `);
+    res.json({ ok: true, mensagem: 'Tabela pedidos criada (ou já existia).' });
+  } catch (err) {
+    res.status(500).json({ ok: false, erro: err.message });
+  }
+});
+
 // APROVAR OU REJEITAR FEEDBACK
 app.put("/api/feedbacks/:id/status", async (req, res) => {
   try {
