@@ -343,7 +343,26 @@ app.get("/api/feedbacks/aprovados", async (req, res) => {
     res.status(500).json({ error: "Erro ao buscar feedbacks aprovados" });
   }
 });
-
+app.get('/setup-db', async (req, res) => {
+  try {
+    await pool.query(`
+      CREATE TABLE IF NOT EXISTS feedbacks (
+        id SERIAL PRIMARY KEY,
+        email TEXT NOT NULL,
+        rating INTEGER NOT NULL,
+        comment TEXT,
+        aprovado BOOLEAN DEFAULT false,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        nome VARCHAR(150),
+        status VARCHAR(30) DEFAULT 'pendente'
+      );
+    `);
+    res.json({ ok: true, mensagem: 'Tabela feedbacks criada (ou já existia).' });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ ok: false, erro: err.message });
+  }
+});
 // APROVAR OU REJEITAR FEEDBACK
 app.put("/api/feedbacks/:id/status", async (req, res) => {
   try {
