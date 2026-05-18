@@ -6,16 +6,13 @@
   <title>Forja Run</title>
   <link rel="stylesheet" href="style.css">
   <style>
-    /* ---- card em breve (index) ---- */
     .card.em-breve {
       position: relative;
       opacity: 0.85;
     }
-
     .card.em-breve img {
       pointer-events: none;
     }
-
     .badge-em-breve {
       position: absolute;
       top: 12px;
@@ -30,7 +27,6 @@
       text-transform: uppercase;
       z-index: 2;
     }
-
     .btn-indisponivel {
       background: #ccc;
       color: #888;
@@ -52,7 +48,6 @@
 
 <header class="header">
   <div class="logo">FORJA RUN</div>
-
   <nav class="nav">
     <a href="index.html">Início</a>
     <a href="catalogo.html">Produtos</a>
@@ -60,7 +55,6 @@
     <a href="#footer-contato">Contato</a>
     <a href="termos.html">Termos</a>
   </nav>
-
   <div class="header-actions">
     <button class="cart-btn" onclick="toggleCart()" aria-label="Abrir carrinho">
       🛒
@@ -70,13 +64,11 @@
   </div>
 </header>
 
-
 <section class="hero">
   <div class="hero-content">
     <span class="tag">PARA QUEM NUNCA PARA</span>
     <h1>VISTA SUA<br><span>MELHOR VERSÃO</span></h1>
     <p>Roupas desenvolvidas para quem busca evolução todos os dias.</p>
-
     <div class="hero-buttons">
       <a href="catalogo.html" class="btn primary">COMPRAR AGORA</a>
       <a href="catalogo.html" class="btn outline">VER PRODUTOS</a>
@@ -84,14 +76,12 @@
   </div>
 </section>
 
-
 <section class="products">
   <div class="container">
     <h2>DESTAQUES DA FORJA</h2>
-
     <div class="product-grid">
 
-      <!-- Camiseta Azul (disponível) -->
+      <!-- Camiseta Preta (disponível) -->
       <div class="card">
         <img src="camiseta.jpg" alt="Camiseta Forja Run">
         <h3>Camiseta Performance Forja Run</h3>
@@ -108,10 +98,11 @@
       </div>
 
       <!-- Camiseta Branca (em breve) -->
-      <!-- QUANDO CHEGAR: remova a class "em-breve", o badge e o btn-indisponivel, e adicione o link normal igual aos outros cards -->
+      <!-- QUANDO CHEGAR: remova a class "em-breve", o badge e o btn-indisponivel,
+           e adicione: <a href="produto.html?produto=camiseta-branca" class="btn small">Ver produto</a> -->
       <div class="card em-breve">
         <span class="badge-em-breve">Em breve</span>
-        <img src="camiseta.jpg" alt="Camiseta Branca Forja Run" style="filter: brightness(1.3) saturate(0.1);">
+        <img src="camiseta-branca.jpg" alt="Camiseta Branca Forja Run">
         <h3>Camiseta Performance Forja Run — Branca</h3>
         <p class="price">R$ 79,90</p>
         <button class="btn-indisponivel" disabled>Em breve</button>
@@ -121,7 +112,6 @@
   </div>
 </section>
 
-
 <section class="brand">
   <div class="container brand-content">
     <div class="brand-text">
@@ -130,7 +120,6 @@
       <p>A Forja Run é mais do que roupas. É disciplina, constância e evolução.</p>
       <a href="historia.html" class="btn outline light">CONHECER HISTÓRIA</a>
     </div>
-
     <div class="brand-icons">
       <div>FOCO</div>
       <div>DISCIPLINA</div>
@@ -146,7 +135,6 @@
         <h2>FEEDBACKS REAIS</h2>
         <p class="feedback-subtitle">Avaliações em destaque da comunidade Forja Run.</p>
       </div>
-
       <button class="btn dark-btn feedback-open-btn" onclick="toggleFeedbackForm()">
         ENVIAR AVALIAÇÃO
       </button>
@@ -157,13 +145,11 @@
     <div class="feedback-form-box" id="feedbackFormBox">
       <h3>Enviar avaliação</h3>
       <p class="feedback-form-text">Sua avaliação será enviada para análise antes de aparecer no site.</p>
-
       <form class="feedback-form" onsubmit="enviarAvaliacaoReal(event)">
         <div class="form-group">
           <label for="feedbackEmail">E-mail</label>
           <input type="email" id="feedbackEmail" placeholder="seuemail@email.com" required>
         </div>
-
         <div class="form-group">
           <label for="feedbackRating">Nota</label>
           <select id="feedbackRating" required>
@@ -175,50 +161,41 @@
             <option value="1">1 estrela</option>
           </select>
         </div>
-
         <div class="form-group full-width">
           <label for="feedbackComment">Comentário</label>
           <textarea id="feedbackComment" rows="5" placeholder="Escreva sua avaliação aqui..." required></textarea>
         </div>
-
         <div class="feedback-form-actions">
           <button type="submit" class="btn dark-btn">ENVIAR PARA ANÁLISE</button>
         </div>
-
         <p class="feedback-message" id="feedbackMessage"></p>
       </form>
     </div>
   </div>
 </section>
 
-
 <section class="cta">
   <h2>PRONTO PARA O PRÓXIMO NÍVEL?</h2>
   <a href="catalogo.html" class="btn primary">COMPRAR AGORA</a>
 </section>
 
-
 <footer class="footer" id="footer-contato">
   <div class="container">
     <h3>FORJA RUN</h3>
     <p>Vista sua melhor versão.</p>
-
     <div class="links">
       <a href="index.html">Início</a>
       <a href="catalogo.html">Produtos</a>
       <a href="historia.html">A Marca</a>
       <a href="termos.html">Cookies</a>
     </div>
-
     <div class="footer-contact">
       <a href="mailto:contato@forjarun.com.br">contato@forjarun.com.br</a>
       <a href="https://instagram.com/aforja.oficial_" target="_blank">@aforja.oficial_</a>
     </div>
-
     <p class="copy">© 2026 Forja Run</p>
   </div>
 </footer>
-
 
 <div class="cookies">
   <p>Utilizamos cookies para melhorar sua experiência.</p>
@@ -232,47 +209,37 @@
     <h3>Carrinho</h3>
     <button class="cart-close" onclick="closeCart()">✕</button>
   </div>
-
   <div class="cart-progress">
     <p>Seu carrinho</p>
     <small id="cartProgressText">Adicione produtos ao carrinho.</small>
   </div>
-
   <div class="cart-body" id="cartBody"></div>
-
   <div class="cart-footer" id="cartFooter">
     <div class="cart-total-line">
       <span>Subtotal</span>
       <strong id="cartSubtotal">R$ 0,00</strong>
     </div>
-
     <a href="checkout.html" class="cart-finish-btn">FINALIZAR COMPRA</a>
     <button class="cart-continue-btn" onclick="closeCart()">CONTINUAR COMPRANDO</button>
   </div>
 </aside>
 
 <script src="script.js"></script>
-
 <script>
   async function carregarFeedbacksAprovados() {
     try {
       const response = await fetch("https://forja-backend-khd3.onrender.com/api/feedbacks/aprovados");
       const feedbacks = await response.json();
-
       const container = document.getElementById("feedbackContainer");
       if (!container) return;
-
       container.innerHTML = "";
-
       if (feedbacks.length === 0) {
         container.innerHTML = `<p style="color:#aaa; text-align:center;">Nenhuma avaliação ainda.</p>`;
         return;
       }
-
       feedbacks.forEach((feedback) => {
         const estrelas = "⭐".repeat(Number(feedback.rating));
         const nome = feedback.nome || "Cliente";
-
         const card = document.createElement("div");
         card.className = "feedback-card";
         card.innerHTML = `
@@ -282,12 +249,10 @@
         `;
         container.appendChild(card);
       });
-
     } catch (err) {
       console.error("Erro ao carregar avaliações:", err);
     }
   }
-
   carregarFeedbacksAprovados();
 </script>
 

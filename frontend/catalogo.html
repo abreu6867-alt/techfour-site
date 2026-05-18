@@ -5,22 +5,76 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Catálogo | Forja Run</title>
   <link rel="stylesheet" href="style.css">
+  <style>
+    .catalog-card.em-breve {
+      position: relative;
+      opacity: 0.85;
+    }
+    .catalog-card.em-breve .catalog-image {
+      pointer-events: none;
+    }
+    .badge-em-breve {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: #111;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      padding: 5px 12px;
+      border-radius: 2px;
+      text-transform: uppercase;
+      z-index: 2;
+    }
+    .btn-indisponivel {
+      background: #ccc;
+      color: #888;
+      border: none;
+      padding: 10px 20px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      cursor: not-allowed;
+      border-radius: 2px;
+      text-transform: uppercase;
+      width: 100%;
+      margin-top: 8px;
+    }
+  </style>
 </head>
 <body>
+
+<header class="header">
+  <div class="logo">FORJA RUN</div>
+  <nav class="nav">
+    <a href="index.html">Início</a>
+    <a href="catalogo.html">Produtos</a>
+    <a href="historia.html">A Marca</a>
+    <a href="#footer-contato">Contato</a>
+    <a href="termos.html">Termos</a>
+  </nav>
+  <div class="header-actions">
+    <button class="cart-btn" onclick="toggleCart()" aria-label="Abrir carrinho">
+      🛒
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+    <button class="menu-toggle">☰</button>
+  </div>
+</header>
 
 <section class="catalog-products">
   <div class="container">
     <div class="catalog-grid">
 
+      <!-- Camiseta Preta (disponível) -->
       <article class="catalog-card" data-category="camisetas">
         <a href="produto.html?produto=camiseta-forja" class="catalog-image">
           <img src="camiseta.jpg" alt="Camiseta Forja Run">
         </a>
-
         <div class="catalog-info">
           <h3>Camiseta Performance Forja Run</h3>
           <p class="catalog-price">R$ 79,90</p>
-
           <div class="catalog-actions">
             <a href="produto.html?produto=camiseta-forja" class="btn small">Ver produto</a>
             <button class="cart-icon-btn" onclick="addToCart('Camiseta Performance Forja Run', 79.90, 'camiseta.jpg')">🛒</button>
@@ -28,18 +82,34 @@
         </div>
       </article>
 
+      <!-- Boné (disponível) -->
       <article class="catalog-card" data-category="acessorios">
         <a href="produto.html?produto=bone-forja" class="catalog-image">
           <img src="bone.jpg" alt="Boné Forja Run">
         </a>
-
         <div class="catalog-info">
           <h3>Boné Performance Forja Run</h3>
           <p class="catalog-price">R$ 119,90</p>
-
           <div class="catalog-actions">
             <a href="produto.html?produto=bone-forja" class="btn small">Ver produto</a>
             <button class="cart-icon-btn" onclick="addToCart('Boné Performance Forja Run', 119.90, 'bone.jpg')">🛒</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Camiseta Branca (em breve) -->
+      <!-- QUANDO CHEGAR: remova "em-breve" do article, remova o badge-em-breve e o btn-indisponivel,
+           e adicione o bloco normal de catalog-actions igual à camiseta preta -->
+      <article class="catalog-card em-breve" data-category="camisetas">
+        <span class="badge-em-breve">Em breve</span>
+        <a class="catalog-image">
+          <img src="camiseta-branca.jpg" alt="Camiseta Branca Forja Run">
+        </a>
+        <div class="catalog-info">
+          <h3>Camiseta Performance Forja Run — Branca</h3>
+          <p class="catalog-price">R$ 79,90</p>
+          <div class="catalog-actions">
+            <button class="btn-indisponivel" disabled>Em breve</button>
           </div>
         </div>
       </article>
@@ -48,6 +118,51 @@
   </div>
 </section>
 
-      <script src="script.js"></script>
+<footer class="footer" id="footer-contato">
+  <div class="container">
+    <h3>FORJA RUN</h3>
+    <p>Vista sua melhor versão.</p>
+    <div class="links">
+      <a href="index.html">Início</a>
+      <a href="catalogo.html">Produtos</a>
+      <a href="historia.html">A Marca</a>
+      <a href="termos.html">Cookies</a>
+    </div>
+    <div class="footer-contact">
+      <a href="mailto:contato@forjarun.com.br">contato@forjarun.com.br</a>
+      <a href="https://instagram.com/aforja.oficial_" target="_blank">@aforja.oficial_</a>
+    </div>
+    <p class="copy">© 2026 Forja Run</p>
+  </div>
+</footer>
+
+<div class="cookies">
+  <p>Utilizamos cookies para melhorar sua experiência.</p>
+  <button onclick="acceptCookies()">Aceitar</button>
+</div>
+
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+
+<aside class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3>Carrinho</h3>
+    <button class="cart-close" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-progress">
+    <p>Seu carrinho</p>
+    <small id="cartProgressText">Adicione produtos ao carrinho.</small>
+  </div>
+  <div class="cart-body" id="cartBody"></div>
+  <div class="cart-footer" id="cartFooter">
+    <div class="cart-total-line">
+      <span>Subtotal</span>
+      <strong id="cartSubtotal">R$ 0,00</strong>
+    </div>
+    <a href="checkout.html" class="cart-finish-btn">FINALIZAR COMPRA</a>
+    <button class="cart-continue-btn" onclick="closeCart()">CONTINUAR COMPRANDO</button>
+  </div>
+</aside>
+
+<script src="script.js"></script>
 </body>
 </html>
