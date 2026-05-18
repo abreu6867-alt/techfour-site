@@ -112,7 +112,7 @@ app.post("/create-payment", async (req, res) => {
     const produtosFixos = {
       "camiseta-forja": {
         nome: "Camiseta Performance Forja Run",
-        preco: 89.90
+        preco: 79.90
       },
       "bone-forja": {
         nome: "Boné Performance Forja Run",
