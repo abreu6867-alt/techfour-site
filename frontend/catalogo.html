@@ -6,40 +6,48 @@
   <title>Catálogo | Forja Run</title>
   <link rel="stylesheet" href="style.css">
   <style>
-    .catalog-card.em-breve {
-      position: relative;
-      opacity: 0.85;
-    }
-    .catalog-card.em-breve .catalog-image {
-      pointer-events: none;
-    }
+    .catalog-card.em-breve { position: relative; opacity: 0.85; }
+    .catalog-card.em-breve .catalog-image { pointer-events: none; }
     .badge-em-breve {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      background: #111;
-      color: #fff;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      padding: 5px 12px;
-      border-radius: 2px;
-      text-transform: uppercase;
-      z-index: 2;
+      position: absolute; top: 12px; left: 12px;
+      background: #111; color: #fff; font-size: 11px; font-weight: 700;
+      letter-spacing: 1.5px; padding: 5px 12px; border-radius: 2px;
+      text-transform: uppercase; z-index: 2;
     }
     .btn-indisponivel {
-      background: #ccc;
-      color: #888;
-      border: none;
-      padding: 10px 20px;
-      font-size: 13px;
+      background: #ccc; color: #888; border: none; padding: 10px 20px;
+      font-size: 13px; font-weight: 700; letter-spacing: 1px;
+      cursor: not-allowed; border-radius: 2px; text-transform: uppercase;
+      width: 100%; margin-top: 8px;
+    }
+    /* Preço promocional */
+    .price-promo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .price-old {
+      font-size: 1rem;
+      color: #999;
+      text-decoration: line-through;
+      font-weight: 600;
+    }
+    .price-new {
+      font-size: 1.7rem;
+      font-weight: 900;
+      color: #111;
+    }
+    .badge-promo {
+      background: #111;
+      color: #fff;
+      font-size: 10px;
       font-weight: 700;
       letter-spacing: 1px;
-      cursor: not-allowed;
+      padding: 3px 8px;
       border-radius: 2px;
       text-transform: uppercase;
-      width: 100%;
-      margin-top: 8px;
     }
   </style>
 </head>
@@ -82,17 +90,21 @@
         </div>
       </article>
 
-      <!-- Boné (disponível) -->
+      <!-- Boné (promoção) -->
       <article class="catalog-card" data-category="acessorios">
         <a href="produto.html?produto=bone-forja" class="catalog-image">
           <img src="bone.jpg" alt="Boné Forja Run">
         </a>
         <div class="catalog-info">
           <h3>Boné Performance Forja Run</h3>
-          <p class="catalog-price">R$ 119,90</p>
+          <div class="price-promo">
+            <span class="price-old">R$ 119,90</span>
+            <span class="price-new">R$ 97,90</span>
+            <span class="badge-promo">Promoção</span>
+          </div>
           <div class="catalog-actions">
             <a href="produto.html?produto=bone-forja" class="btn small">Ver produto</a>
-            <button class="cart-icon-btn" onclick="addToCart('Boné Performance Forja Run', 119.90, 'bone.jpg')">🛒</button>
+            <button class="cart-icon-btn" onclick="addToCart('Boné Performance Forja Run', 97.90, 'bone.jpg')">🛒</button>
           </div>
         </div>
       </article>

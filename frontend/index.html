@@ -6,40 +6,48 @@
   <title>Forja Run</title>
   <link rel="stylesheet" href="style.css">
   <style>
-    .card.em-breve {
-      position: relative;
-      opacity: 0.85;
-    }
-    .card.em-breve img {
-      pointer-events: none;
-    }
+    .card.em-breve { position: relative; opacity: 0.85; }
+    .card.em-breve img { pointer-events: none; }
     .badge-em-breve {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      background: #111;
-      color: #fff;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      padding: 5px 12px;
-      border-radius: 2px;
-      text-transform: uppercase;
-      z-index: 2;
+      position: absolute; top: 12px; left: 12px;
+      background: #111; color: #fff; font-size: 11px; font-weight: 700;
+      letter-spacing: 1.5px; padding: 5px 12px; border-radius: 2px;
+      text-transform: uppercase; z-index: 2;
     }
     .btn-indisponivel {
-      background: #ccc;
-      color: #888;
-      border: none;
-      padding: 10px 20px;
-      font-size: 13px;
+      background: #ccc; color: #888; border: none; padding: 10px 20px;
+      font-size: 13px; font-weight: 700; letter-spacing: 1px;
+      cursor: not-allowed; border-radius: 2px; text-transform: uppercase;
+      width: 100%; margin-top: 8px;
+    }
+    /* Preço promocional */
+    .price-promo {
+      padding: 0 18px 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .price-old {
+      font-size: 1rem;
+      color: #999;
+      text-decoration: line-through;
+      font-weight: 600;
+    }
+    .price-new {
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: #111;
+    }
+    .badge-promo {
+      background: #111;
+      color: #fff;
+      font-size: 10px;
       font-weight: 700;
       letter-spacing: 1px;
-      cursor: not-allowed;
+      padding: 3px 8px;
       border-radius: 2px;
       text-transform: uppercase;
-      width: 100%;
-      margin-top: 8px;
     }
   </style>
 </head>
@@ -89,11 +97,15 @@
         <a href="produto.html?produto=camiseta-forja" class="btn small">Ver produto</a>
       </div>
 
-      <!-- Boné (disponível) -->
+      <!-- Boné (promoção) -->
       <div class="card">
         <img src="bone.jpg" alt="Boné Forja Run">
         <h3>Boné Performance Forja Run</h3>
-        <p class="price">R$ 119,90</p>
+        <div class="price-promo">
+          <span class="price-old">R$ 97,90</span>
+          <span class="price-new">R$ 97,90</span>
+          <span class="badge-promo">Promoção</span>
+        </div>
         <a href="produto.html?produto=bone-forja" class="btn small">Ver produto</a>
       </div>
 
@@ -139,9 +151,7 @@
         ENVIAR AVALIAÇÃO
       </button>
     </div>
-
     <div class="feedback-grid" id="feedbackContainer"></div>
-
     <div class="feedback-form-box" id="feedbackFormBox">
       <h3>Enviar avaliação</h3>
       <p class="feedback-form-text">Sua avaliação será enviada para análise antes de aparecer no site.</p>
