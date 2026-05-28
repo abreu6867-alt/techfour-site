@@ -20,38 +20,12 @@
       cursor: not-allowed; border-radius: 2px; text-transform: uppercase;
       width: 100%; margin-top: 8px;
     }
-    /* Preço promocional */
-    .price-promo {
-      padding: 0 18px 18px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .price-old {
-      font-size: 1rem;
-      color: #999;
-      text-decoration: line-through;
-      font-weight: 600;
-    }
-    .price-new {
-      font-size: 1.6rem;
-      font-weight: 900;
-      color: #111;
-    }
-    .badge-promo {
-      background: #111;
-      color: #fff;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      padding: 3px 8px;
-      border-radius: 2px;
-      text-transform: uppercase;
-    }
+    .price-promo { padding: 0 18px 18px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .price-old { font-size: 1rem; color: #999; text-decoration: line-through; font-weight: 600; }
+    .price-new { font-size: 1.6rem; font-weight: 900; color: #111; }
+    .badge-promo { background: #111; color: #fff; font-size: 10px; font-weight: 700; letter-spacing: 1px; padding: 3px 8px; border-radius: 2px; text-transform: uppercase; }
   </style>
 </head>
-
 <body>
 
 <header class="header">
@@ -89,7 +63,6 @@
     <h2>DESTAQUES DA FORJA</h2>
     <div class="product-grid">
 
-      <!-- Camiseta Preta (disponível) -->
       <div class="card">
         <img src="camiseta.jpg" alt="Camiseta Forja Run">
         <h3>Camiseta Performance Forja Run</h3>
@@ -97,7 +70,6 @@
         <a href="produto.html?produto=camiseta-forja" class="btn small">Ver produto</a>
       </div>
 
-      <!-- Boné (promoção) -->
       <div class="card">
         <img src="bone.jpg" alt="Boné Forja Run">
         <h3>Boné Performance Forja Run</h3>
@@ -109,9 +81,7 @@
         <a href="produto.html?produto=bone-forja" class="btn small">Ver produto</a>
       </div>
 
-      <!-- Camiseta Branca (em breve) -->
-      <!-- QUANDO CHEGAR: remova a class "em-breve", o badge e o btn-indisponivel,
-           e adicione: <a href="produto.html?produto=camiseta-branca" class="btn small">Ver produto</a> -->
+      <!-- QUANDO CHEGAR: remova "em-breve", o badge e o btn-indisponivel, adicione link normal -->
       <div class="card em-breve">
         <span class="badge-em-breve">Em breve</span>
         <img src="camiseta-branca.jpg" alt="Camiseta Branca Forja Run">
@@ -147,9 +117,7 @@
         <h2>FEEDBACKS REAIS</h2>
         <p class="feedback-subtitle">Avaliações em destaque da comunidade Forja Run.</p>
       </div>
-      <button class="btn dark-btn feedback-open-btn" onclick="toggleFeedbackForm()">
-        ENVIAR AVALIAÇÃO
-      </button>
+      <button class="btn dark-btn feedback-open-btn" onclick="toggleFeedbackForm()">ENVIAR AVALIAÇÃO</button>
     </div>
     <div class="feedback-grid" id="feedbackContainer"></div>
     <div class="feedback-form-box" id="feedbackFormBox">
@@ -201,7 +169,7 @@
     </div>
     <div class="footer-contact">
       <a href="mailto:contato@forjarun.com.br">contato@forjarun.com.br</a>
-      <a href="https://instagram.com/aforja.oficial_" target="_blank">@forjarun</a>
+      <a href="https://instagram.com/forjarun" target="_blank">@forjarun</a>
     </div>
     <p class="copy">© 2026 Forja Run</p>
   </div>
@@ -213,7 +181,6 @@
 </div>
 
 <div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
-
 <aside class="cart-sidebar" id="cartSidebar">
   <div class="cart-header">
     <h3>Carrinho</h3>
@@ -252,11 +219,7 @@
         const nome = feedback.nome || "Cliente";
         const card = document.createElement("div");
         card.className = "feedback-card";
-        card.innerHTML = `
-          <h3>${nome}</h3>
-          <p class="feedback-stars">${estrelas}</p>
-          <p class="feedback-comment">"${feedback.comment}"</p>
-        `;
+        card.innerHTML = `<h3>${nome}</h3><p class="feedback-stars">${estrelas}</p><p class="feedback-comment">"${feedback.comment}"</p>`;
         container.appendChild(card);
       });
     } catch (err) {
@@ -265,6 +228,5 @@
   }
   carregarFeedbacksAprovados();
 </script>
-
 </body>
 </html>

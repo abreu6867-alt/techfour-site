@@ -1,5 +1,6 @@
 {
   "dependencies": {
+    "express-rate-limit": "^8.5.2",
     "pg": "^8.20.0"
   }
 }

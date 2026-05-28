@@ -8,47 +8,12 @@
   <style>
     .catalog-card.em-breve { position: relative; opacity: 0.85; }
     .catalog-card.em-breve .catalog-image { pointer-events: none; }
-    .badge-em-breve {
-      position: absolute; top: 12px; left: 12px;
-      background: #111; color: #fff; font-size: 11px; font-weight: 700;
-      letter-spacing: 1.5px; padding: 5px 12px; border-radius: 2px;
-      text-transform: uppercase; z-index: 2;
-    }
-    .btn-indisponivel {
-      background: #ccc; color: #888; border: none; padding: 10px 20px;
-      font-size: 13px; font-weight: 700; letter-spacing: 1px;
-      cursor: not-allowed; border-radius: 2px; text-transform: uppercase;
-      width: 100%; margin-top: 8px;
-    }
-    /* Preço promocional */
-    .price-promo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 18px;
-    }
-    .price-old {
-      font-size: 1rem;
-      color: #999;
-      text-decoration: line-through;
-      font-weight: 600;
-    }
-    .price-new {
-      font-size: 1.7rem;
-      font-weight: 900;
-      color: #111;
-    }
-    .badge-promo {
-      background: #111;
-      color: #fff;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      padding: 3px 8px;
-      border-radius: 2px;
-      text-transform: uppercase;
-    }
+    .badge-em-breve { position: absolute; top: 12px; left: 12px; background: #111; color: #fff; font-size: 11px; font-weight: 700; letter-spacing: 1.5px; padding: 5px 12px; border-radius: 2px; text-transform: uppercase; z-index: 2; }
+    .btn-indisponivel { background: #ccc; color: #888; border: none; padding: 10px 20px; font-size: 13px; font-weight: 700; letter-spacing: 1px; cursor: not-allowed; border-radius: 2px; text-transform: uppercase; width: 100%; margin-top: 8px; }
+    .price-promo { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+    .price-old { font-size: 1rem; color: #999; text-decoration: line-through; font-weight: 600; }
+    .price-new { font-size: 1.7rem; font-weight: 900; color: #111; }
+    .badge-promo { background: #111; color: #fff; font-size: 10px; font-weight: 700; letter-spacing: 1px; padding: 3px 8px; border-radius: 2px; text-transform: uppercase; }
   </style>
 </head>
 <body>
@@ -75,7 +40,6 @@
   <div class="container">
     <div class="catalog-grid">
 
-      <!-- Camiseta Preta (disponível) -->
       <article class="catalog-card" data-category="camisetas">
         <a href="produto.html?produto=camiseta-forja" class="catalog-image">
           <img src="camiseta.jpg" alt="Camiseta Forja Run">
@@ -90,7 +54,6 @@
         </div>
       </article>
 
-      <!-- Boné (promoção) -->
       <article class="catalog-card" data-category="acessorios">
         <a href="produto.html?produto=bone-forja" class="catalog-image">
           <img src="bone.jpg" alt="Boné Forja Run">
@@ -109,9 +72,7 @@
         </div>
       </article>
 
-      <!-- Camiseta Branca (em breve) -->
-      <!-- QUANDO CHEGAR: remova "em-breve" do article, remova o badge-em-breve e o btn-indisponivel,
-           e adicione o bloco normal de catalog-actions igual à camiseta preta -->
+      <!-- QUANDO CHEGAR: remova "em-breve", badge e btn-indisponivel, adicione catalog-actions normal -->
       <article class="catalog-card em-breve" data-category="camisetas">
         <span class="badge-em-breve">Em breve</span>
         <a class="catalog-image">
@@ -142,7 +103,7 @@
     </div>
     <div class="footer-contact">
       <a href="mailto:contato@forjarun.com.br">contato@forjarun.com.br</a>
-      <a href="https://instagram.com/aforja.oficial_" target="_blank">@aforja.oficial_</a>
+      <a href="https://instagram.com/forjarun" target="_blank">@forjarun</a>
     </div>
     <p class="copy">© 2026 Forja Run</p>
   </div>
@@ -154,7 +115,6 @@
 </div>
 
 <div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
-
 <aside class="cart-sidebar" id="cartSidebar">
   <div class="cart-header">
     <h3>Carrinho</h3>

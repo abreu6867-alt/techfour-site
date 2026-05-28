@@ -24,6 +24,16 @@ const db = new Pool({
   }
 });
 
+const rateLimit = require("express-rate-limit");
+
+const checkoutLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  max: 3,
+  message: "Muitas tentativas. Aguarde 1 minuto."
+});
+
+app.use("/create-payment", checkoutLimiter);
+
 // E-MAIL
 const transporter = nodemailer.createTransport({
   service: "gmail",

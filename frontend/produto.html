@@ -6,12 +6,10 @@
   <title>Produto | Forja Run</title>
   <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
 <header class="header">
   <div class="logo">FORJA RUN</div>
-
   <nav class="nav">
     <a href="index.html">Início</a>
     <a href="catalogo.html">Produtos</a>
@@ -19,13 +17,11 @@
     <a href="#footer-contato">Contato</a>
     <a href="termos.html">Termos</a>
   </nav>
-
   <div class="header-actions">
     <button class="cart-btn" onclick="toggleCart()" aria-label="Abrir carrinho">
       🛒
       <span class="cart-count" id="cartCount">0</span>
     </button>
-
     <button class="menu-toggle">☰</button>
   </div>
 </header>
@@ -42,7 +38,6 @@
         <span class="product-tag">FORJA RUN</span>
         <h1 id="productName">Camiseta Performance Forja Run</h1>
         <p class="product-price" id="productPrice">R$ 79,90</p>
-
         <p class="product-description" id="productDescription">
           Camiseta esportiva Forja Run em tecido leve e respirável, ideal para treinos e corrida. Conforto, performance e estilo para superar seus limites.
         </p>
@@ -68,13 +63,8 @@
         </div>
 
         <div class="product-buttons">
-          <button class="btn primary product-main-btn" onclick="addCurrentProductToCart()">
-            ADICIONAR AO CARRINHO
-          </button>
-
-          <button class="btn dark-btn product-main-btn" onclick="buyNow()">
-            COMPRAR AGORA
-          </button>
+          <button class="btn primary product-main-btn" onclick="addCurrentProductToCart()">ADICIONAR AO CARRINHO</button>
+          <button class="btn dark-btn product-main-btn" onclick="buyNow()">COMPRAR AGORA</button>
         </div>
 
         <div class="product-extra-info">
@@ -82,12 +72,10 @@
             <strong>Envio rápido</strong>
             <p>Entrega para todo o Brasil.</p>
           </div>
-
           <div class="info-item">
             <strong>Qualidade premium</strong>
             <p>Peças pensadas para conforto, resistência e performance.</p>
           </div>
-
           <div class="info-item">
             <strong>Estilo autêntico</strong>
             <p>Visual esportivo, limpo e marcante.</p>
@@ -108,44 +96,36 @@
   <div class="container">
     <h3>FORJA RUN</h3>
     <p>Vista sua melhor versão.</p>
-
     <div class="links">
       <a href="index.html">Início</a>
       <a href="catalogo.html">Produtos</a>
       <a href="historia.html">A Marca</a>
       <a href="termos.html">Termos</a>
     </div>
-
     <div class="footer-contact">
       <a href="mailto:contato@forjarun.com.br">contato@forjarun.com.br</a>
-      <a href="https://instagram.com/aforja.oficial_" target="_blank">@aforja.oficial_</a>
+      <a href="https://instagram.com/forjarun" target="_blank">@forjarun</a>
     </div>
-
     <p class="copy">© 2026 Forja Run</p>
   </div>
 </footer>
 
 <div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
-
 <aside class="cart-sidebar" id="cartSidebar">
   <div class="cart-header">
     <h3>Carrinho</h3>
     <button class="cart-close" onclick="closeCart()">✕</button>
   </div>
-
   <div class="cart-progress">
     <p>Seu carrinho</p>
     <small id="cartProgressText">Adicione produtos ao carrinho.</small>
   </div>
-
   <div class="cart-body" id="cartBody"></div>
-
   <div class="cart-footer" id="cartFooter">
     <div class="cart-total-line">
       <span>Subtotal</span>
       <strong id="cartSubtotal">R$ 0,00</strong>
     </div>
-
     <a href="checkout.html" class="cart-finish-btn">FINALIZAR A COMPRA</a>
     <button class="cart-continue-btn" onclick="closeCart()">CONTINUAR COMPRANDO</button>
   </div>
