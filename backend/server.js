@@ -130,7 +130,7 @@ async function enviarEmailRastreio(clienteEmail, nomeCliente, transportadora, co
 // ============================================================
 const PRODUTOS = {
   "camiseta-forja": { nome: "Camiseta Performance Forja Run", preco: 79.90 },
-  "bone-forja":    { nome: "Boné Performance Forja Run",     preco: 97.90 },
+  "bone-forja":    { nome: "Boné Performance Forja Run",     preco: 49.90 },
 };
 
 // Frete padrão (centavos → reais para evitar float)
